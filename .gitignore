@@ -6,5 +6,24 @@ MatLab/MagCalc_And_FieldPlot/Datasets/Morgan_Circular_Export2.txt
 MatLab/MagCalc_And_FieldPlot/Datasets/Morgan_Square_Export2.txt
 MatLab/MagCalc_And_FieldPlot/Datasets/HalfMorgan_Core.txt
 
-# Local MATLAB regression renderings
+# Local MATLAB regression renderings and autosaves
 MatLab/MagCalc_And_FieldPlot/tests/preview/
+*.asv
+
+# COMSOL binary outputs, locks, crash markers, and compiled Java artifacts
+COMSOL/scratch/
+COMSOL/build/
+COMSOL/config/paths.local.json
+*.class
+*.mph.lock
+*.mph.recovery
+*.mph.status
+*_input.mph
+*_result.mph
+*_live.log
+*_stderr.log
+*_launch.txt
+
+# Python bytecode
+__pycache__/
+*.pyc
