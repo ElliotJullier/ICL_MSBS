@@ -1,0 +1,8 @@
+run,status,elements,magnetic_dofs,cores,seconds,last_row,final_ResEst,final_damping,final_LinErr,peak_ram_GB,post_report_notes
+axisym_p2_pardiso,Accepted,6062,12219,10,19,53,0.00018,1.0,1.4e-15,1.82,"2D axisymmetric single-pole quadratic MuMETAL control; converged cleanly through 0.845 T knee."
+p1_20_pardiso,Newton row limit,84722,114392,10,1255,100,280.0,0.929,2.1e-12,4.15,"Reached 100-row cap just as damping climbed to 0.929."
+p1_20_pardiso_checkpoint,Accepted,84722,114392,10,36,1,1.9,1.0,1.8e-12,4.12,"Same-mesh restart from p1_20_pardiso row-100 state; accepted in 1 full step."
+p2_20_pardiso,LU memory limit,84722,654028,10,1282,4,9800.0,0.00259,3.2e-11,22.4,"Initial 3D quadratic CPU run; suffered host RAM contention after p2_20_cudss started concurrently."
+p2_20_cudss,Stopped,84722,654028,10,1243,2,11000.0,0.0100,4.1e-11,18.9,"Hybrid GPU+host memory cuDSS run on RTX 2080 Ti; manually stopped to release RAM."
+p2_20_pardiso_same_mesh,Newton row limit,84722,654028,10,26133,100,6500.0,0.0078467,4.2e-16,21.4,"Completed post-report at 00:52 on 12 Dec 2026 (7h 15m); linear solves accurate to 4.2e-16 but outer Newton damped-stalled across C0 linear MuMETAL B-H knots."
+p2_27_pardiso_air180_ooc,Interrupted,56335,434448,10,,25,7500.0,0.0042158,4.0e-16,7.79,"Terminated externally around 01:10 on 12 Dec 2026 at row 25 while heavily damped (0.0042); stale Running status marker cleaned to Interrupted on 14 Dec 2026."

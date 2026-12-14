@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "profiles": {
+    "dc_pardiso_gauged_p1": {
+      "description": "Default verified 3D nonlinear magnetostatic profile for symmetry-reduced and medium-DOF (<1.2M DOF) iron/silicon-steel/MuMETAL assemblies.",
+      "coil_geometry_analysis": {
+        "segregated_iterations": 2,
+        "linear_solver": "pardiso",
+        "outer_fillet_mm": 30.0
+      },
+      "stationary_magnetic": {
+        "vector_potential_order": 1,
+        "geometry_shape_order": "quadratic",
+        "gauge_fixing": "GaugeFixingA_all_domains",
+        "divergence_scaling_A_per_m": 1.0,
+        "linear_solver": "pardiso",
+        "out_of_core_mode": "auto",
+        "newton_damping": "auto",
+        "max_newton_iterations": 100,
+        "termination_criterion": "both",
+        "relative_tolerance": 0.001,
+        "bh_interpolation": "piecewisecubic",
+        "bh_extrapolation": "linear"
+      }
+    },
+    "dc_fgmres_ams_ungauged_test": {
+      "description": "Candidate low-memory iterative 3D solver profile for large (>1.2M DOF) full-3D asymmetric verification runs; requires smooth piecewisecubic B-H and A/B validation gate.",
+      "coil_geometry_analysis": {
+        "segregated_iterations": 2,
+        "linear_solver": "pardiso",
+        "outer_fillet_mm": 30.0
+      },
+      "stationary_magnetic": {
+        "vector_potential_order": 1,
+        "geometry_shape_order": "quadratic",
+        "gauge_fixing": "none",
+        "linear_solver": "fgmres",
+        "preconditioner": "AuxiliarySpaceAMG",
+        "pre_smoother": "sor",
+        "post_smoother": "soru",
+        "fgmres_restart": 50,
+        "max_linear_iterations": 2000,
+        "linear_error_factor": 40.0,
+        "newton_damping": "auto",
+        "max_newton_iterations": 100,
+        "termination_criterion": "both",
+        "relative_tolerance": 0.001,
+        "bh_interpolation": "piecewisecubic",
+        "bh_extrapolation": "linear"
+      }
+    },
+    "ac_freq_perturbation_1khz": {
+      "description": "Two-step Stationary DC bias + Frequency-Domain Perturbation small-signal sweep tailored to a 1 kHz digital MSBS control system (Nyquist 500 Hz).",
+      "step_1_stationary_profile": "dc_pardiso_gauged_p1",
+      "step_2_frequency_perturbation": {
+        "study_feature": "FrequencyDomainPerturbation",
+        "excitation_feature": "HarmonicPerturbation",
+        "linearization_point": "step_1_stationary",
+        "compute_differential_operators": true,
+        "linear_solver": "pardiso",
+        "frequencies_hz": [0.1, 0.2, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0, 50.0, 100.0, 200.0, 500.0, 1000.0, 2000.0],
+        "regime_rationale": {
+          "0.1_to_2_Hz": "DC limit verification and solid-yoke macro-eddy diffusion corner (cf. NAL 0.49 Hz pole)",
+          "5_to_50_Hz": "Outer 6-DOF rigid-body aerodynamic tracking and disturbance rejection bandwidth",
+          "100_to_500_Hz": "Inner current/Hall-flux loop crossover up to 1 kHz Nyquist limit (500 Hz) and MuMETAL 0.35 mm skin onset (~83 Hz)",
+          "1000_to_2000_Hz": "Digital sampling frequency fs = 1 kHz and 2*fs roll-off asymptote for silicon-steel 0.35-0.50 mm skin corner (675-1380 Hz)"
+        }
+      }
+    }
+  }
+}

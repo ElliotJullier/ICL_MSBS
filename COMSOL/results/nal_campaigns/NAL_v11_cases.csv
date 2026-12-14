@@ -1,0 +1,11 @@
+run,status,magnetic_dofs,batch_seconds,row,ResEst,damping,LinErr,peak_Physical_memory_GB
+p2_9,Memory/disk limit,2473907,145,,,,,17.31
+p2_9_disk,Memory/disk limit,2473907,881,,,,,14.59
+p2_13,Memory/disk limit,1131014,386,,,,,8.2
+strict_9,Wall cap,430779,3616,13,870.0,0.6940905,1.5e-12,9.66
+strict_checkpoint,Done,430779,702,10,3e-05,1.0,6.7e-13,9.86
+iron_cold,Done,430779,709,3,240.0,1.0,4.5e-14,9.6
+iron_strict,Done,430779,3368,12,8.6e-07,1.0,2.4e-15,9.8
+mesh_13,Done,197290,3090,64,0.023,1.0,2.8e-11,2.85
+mesh_7,Wall cap,823090,3610,9,2000.0,0.0595403,3e-11,21.37
+mesh_6,Wall cap,1247160,3609,6,2400.0,0.0238342,3.6e-11,36.14

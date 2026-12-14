@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0.0",
+  "comsol_bin_dir": "C:/Program Files/COMSOL/COMSOL64/Multiphysics/bin/win64",
+  "local_scratch_root": "C:/Bulk Data - No backup/COMSOL_Scratch",
+  "local_archive_root": "C:/Bulk Data - No backup/COMSOL_Archive",
+  "onedrive_comsol_data_root": "C:/Users/'ej221'/OneDrive - Imperial College London/PhD/21 Design and Procurement/21-2 EM Coils/COMSOL",
+  "mutex_lock_file": "C:/Bulk Data - No backup/COMSOL_Scratch/comsol_active_job.lock"
+}

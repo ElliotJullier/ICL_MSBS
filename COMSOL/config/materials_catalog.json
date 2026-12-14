@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "materials": {
+    "soft_iron_solid": {
+      "label": "COMSOL Soft Iron (Solid, Reference)",
+      "conductivity_S_per_m": 1.12e7,
+      "density_kg_per_m3": 7870.0,
+      "stacking_factor": 1.0,
+      "approx_B_sat_T": 2.0,
+      "bh_interpolation": "piecewisecubic",
+      "lamination_thickness_mm": null,
+      "skin_corner_freq_hz_est": 0.12,
+      "notes": "Baseline isotropic solid core reference; converges rapidly below 1.6 T but exhibits severe AC macro-eddy shielding above ~0.2 Hz."
+    },
+    "ngo_silicon_steel_0p35mm": {
+      "label": "Non-Grain-Oriented Silicon Steel M-19 / M235-35A (0.35 mm Laminated)",
+      "conductivity_in_plane_S_per_m": 1.96e6,
+      "conductivity_normal_S_per_m": 0.0,
+      "density_kg_per_m3": 7650.0,
+      "stacking_factor": 0.95,
+      "approx_B_sat_T": 1.85,
+      "bh_interpolation": "piecewisecubic",
+      "lamination_thickness_mm": 0.35,
+      "skin_corner_freq_hz_est": 1380.0,
+      "notes": "Primary candidate for 1 kHz MSBS power yokes/cores: high saturation (~1.85 T after 0.95 stacking factor) and intra-sheet skin corner (~1.38 kHz) safely above the 500 Hz Nyquist frequency."
+    },
+    "ngo_silicon_steel_0p50mm": {
+      "label": "Non-Grain-Oriented Silicon Steel M-36 / M400-50A (0.50 mm Laminated)",
+      "conductivity_in_plane_S_per_m": 2.08e6,
+      "conductivity_normal_S_per_m": 0.0,
+      "density_kg_per_m3": 7700.0,
+      "stacking_factor": 0.96,
+      "approx_B_sat_T": 1.90,
+      "bh_interpolation": "piecewisecubic",
+      "lamination_thickness_mm": 0.50,
+      "skin_corner_freq_hz_est": 640.0,
+      "notes": "Lower-cost thicker lamination option; intra-sheet skin corner (~640 Hz) sits just above the 500 Hz Nyquist frequency."
+    },
+    "mumetal_laminated_0p35mm": {
+      "label": "MuMETAL Ni-Fe Alloy (0.35 mm Laminated, Low-Field Trade Candidate)",
+      "conductivity_in_plane_S_per_m": 1.667e6,
+      "conductivity_normal_S_per_m": 0.0,
+      "density_kg_per_m3": 8700.0,
+      "stacking_factor": 0.95,
+      "approx_B_sat_T": 0.72,
+      "bh_interpolation": "piecewisecubic",
+      "lamination_thickness_mm": 0.35,
+      "skin_corner_freq_hz_est_unsaturated": 83.0,
+      "notes": "WARNING: Saturates sharply near 0.75 T (0.72 T effective with stacking factor) and suffers early unsaturated intra-sheet skin effect (~83 Hz) due to extreme initial permeability (~50,000). Never use the legacy 2022 EffectiveBHCurve (1.516 T artifact)."
+    }
+  }
+}
