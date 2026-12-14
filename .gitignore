@@ -8,3 +8,16 @@ MatLab/MagCalc_And_FieldPlot/Datasets/HalfMorgan_Core.txt
 
 # Local MATLAB regression renderings
 MatLab/MagCalc_And_FieldPlot/tests/preview/
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Systems Engineering generated local Word exports and Office temp files
+Systems_Engineering/docx_exports/
+~$*.docx
+~$*.xlsx
+~$*.pptx
+*.tmp
+.DS_Store
+Thumbs.db

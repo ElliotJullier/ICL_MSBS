@@ -1,0 +1,8 @@
+TPM_ID,Parameter_Name,Linked_Req_ID,Unit,Baseline_Limit_NTE_or_Min,Target_Margin_Pct,Current_Best_Estimate,Current_Margin_Pct,Basis_of_Estimate,Alert_Status,Last_Updated,Notes
+TPM-01,Peak Axial/Normal Magnetic Force Margin,TBD,N,TBD,>=20%,TBD,TBD,COMSOL FEA,TBD,2026-12-14,Example template row — update once Gate 1 requirements set
+TPM-02,Total Real Electrical Power,TBD,kW,100,>=15%,TBD,TBD,Preliminary Estimate,TBD,2026-12-14,Check lab 3-phase supply limit
+TPM-03,Peak Apparent Power / Power Factor,TBD,kVA,TBD,>=15%,TBD,TBD,Amp Specs / Capacitor Sizing,TBD,2026-12-14,Track reactive power & capacitor bank impact
+TPM-04,Total Rig Mass (Floor Loading),TBD,tonnes,15,>=10%,TBD,TBD,Preliminary Estimate (10-15t),TBD,2026-12-14,Verify against lab floor structural rating
+TPM-05,Peak Coil Winding Temperature,TBD,degC,TBD,>=15 degC,TBD,TBD,Thermal Model (No Chiller),TBD,2026-12-14,Water or Galden; hollow wire vs coil box
+TPM-06,Closed-Loop Control Update Latency,TBD,ms,TBD,>=25%,TBD,TBD,Benchtop NI / PXIe-8881 Test,TBD,2026-12-14,Includes sensor readout + processing + DAQ output
+TPM-07,Total Procurement Budget,TBD,GBP,TBD,>=10%,TBD,TBD,Tender & Approved Supplier Quotes,TBD,2026-12-14,Includes parametric 1m vs smaller tunnel check

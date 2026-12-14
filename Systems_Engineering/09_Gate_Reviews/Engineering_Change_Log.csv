@@ -1,0 +1,2 @@
+ECR_ID,Date,Baseline_Affected,Affected_PBS_IDs,Affected_Req_or_IF_IDs,Change_Description_or_Redline,Reason_for_Change,Impact_Assessment_Tech_Cost_Sched,Approved_By,Implementation_Status
+ECR-001,YYYY-MM-DD,BL2-Example,PBS-XX,SUB-XXX / IF-XXX,"[TEMPLATE - USE ONLY AFTER GATE 2 FREEZE] Describe spec/drawing/hardware change or test redline.",Why needed?,Effect on margins / interfaces / budget / retest,Supervisor / Lead,Open / Closed

@@ -1,0 +1,8 @@
+Interface_ID,Name,Source_PBS_ID,Target_PBS_ID,External_or_Internal,Domain,Direction,Functional_Flow_Ref,Linked_Req_IDs,ICD_File,Status,Notes
+IF-001,[EXAMPLE] Power Amplifier to EM Coils Power Feed,PBS-03,PBS-02,Internal,Electrical Power,Bidirectional (Drive + Back-EMF),F-03 -> F-04,IF-001,ICD_Sheet_Template.md,Draft,"[EXAMPLE] 10x high-current channels; includes inductive kickback / dump path"
+IF-002,[TEMPLATE] EM Coils to Cooling Loop,PBS-04,PBS-02,Internal,Thermal/Fluid,Bidirectional,F-05 <-> F-04,TBD,TBD,Draft,"Water or Galden; hollow wire vs coil box; no chiller"
+IF-003,[TEMPLATE] Position Sensing to DAQ/Control,PBS-05,PBS-06,Internal,Signal/Data,Bidirectional (Data + Sync),F-01 -> F-02,TBD,TBD,Draft,"Line CCD data + timing sync; keep compatible with future CMOS / neuromorphic"
+IF-004,[TEMPLATE] DAQ/Control to Power Amplifiers,PBS-06,PBS-03,Internal,Signal/Data,Bidirectional (Cmd + Feedback),F-02 <-> F-03,TBD,TBD,Draft,"10x control commands + amp current/fault feedback"
+IF-005,[TEMPLATE] Safety Interlocks to Power Amps & WT,PBS-09,PBS-03,Internal,Safety/Electrical,Unidirectional (Hardwired Inhibit),F-07 -> F-03,TBD,TBD,Draft,"Independent of LabVIEW RT; drops amp enable on E-stop/overheat/flow/watchdog trip"
+IF-006,[TEMPLATE] Lab Mains Supply to Power Amps,EXT,PBS-03,External,Electrical Power,Unidirectional,EXT -> F-03,TBD,TBD,Draft,"~100 kW real power + apparent power / capacitor bank power-factor check"
+IF-007,[TEMPLATE] MSBS Frame to Lab Floor,PBS-01,EXT,External,Mechanical,Unidirectional (Load),PBS-01 -> EXT,TBD,TBD,Draft,"~10-15 ton static + dynamic floor loading & rigging access"

@@ -1,0 +1,79 @@
+<mxfile host="Electron">
+  <diagram name="Preliminary PBS (Tier 0-1)" id="msbs-pbs-v01">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Prominent Note Box -->
+        <mxCell id="note-1" value="&lt;b&gt;PRELIMINARY PBS SKELETON (v0.1 — TEMPLATE)&lt;/b&gt;&lt;br/&gt;• Aligned with existing folders (21-1 to 21-8) &amp;amp; MSBS Architecture.png.&lt;br/&gt;• &lt;b&gt;Gate 1 (BL1):&lt;/b&gt; Confirm Tier 1 boundaries (e.g., Safety &amp;amp; Model placement).&lt;br/&gt;• &lt;b&gt;Gate 2 (BL2):&lt;/b&gt; Expand each box to Tier 2/3 down to Buy (Tender / COTS) leaves.&lt;br/&gt;• Keep PBS_IDs identical across this diagram, PBS_Register.csv, N2 Matrix &amp;amp; RVM." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="520" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Legend -->
+        <mxCell id="leg-1" value="&lt;b&gt;Acquisition Legend (All Buy):&lt;/b&gt;&lt;br/&gt;Blue = Tendered (Supplier-Verified)&lt;br/&gt;Green = COTS / Online (Approved Supplier)&lt;br/&gt;Purple = Purchased / Committed&lt;br/&gt;Grey = Enabling Product (Test / Prototype)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;align=left;spacingLeft=10;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="20" width="300" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Tier 0 -->
+        <mxCell id="pbs-00" value="&lt;b&gt;PBS-00&lt;/b&gt;&lt;br/&gt;Magnetic Suspension &amp;amp; Balance System (MSBS)&lt;br/&gt;&lt;i&gt;~10–15 t | ~100 kW | 1 m Baseline (Parametric)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="580" y="160" width="360" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Tier 1 Nodes -->
+        <mxCell id="pbs-01" value="&lt;b&gt;PBS-01&lt;/b&gt;&lt;br/&gt;Mech. Support &amp;amp; Frame&lt;br/&gt;&lt;i&gt;(21-1 CAD)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="300" width="130" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="pbs-02" value="&lt;b&gt;PBS-02&lt;/b&gt;&lt;br/&gt;EM Coils &amp;amp; Yokes (10x)&lt;br/&gt;&lt;i&gt;(21-2 | Tender)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#cce5ff;strokeColor=#004c99;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="190" y="300" width="135" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="pbs-03" value="&lt;b&gt;PBS-03&lt;/b&gt;&lt;br/&gt;Power Amplifiers (10x)&lt;br/&gt;&lt;i&gt;(21-3 | Tender)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#cce5ff;strokeColor=#004c99;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="345" y="300" width="135" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="pbs-04" value="&lt;b&gt;PBS-04&lt;/b&gt;&lt;br/&gt;Cooling System&lt;br/&gt;&lt;i&gt;(21-4 | Water/Galden)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="500" y="300" width="130" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="pbs-05" value="&lt;b&gt;PBS-05&lt;/b&gt;&lt;br/&gt;State Estimation&lt;br/&gt;&lt;i&gt;(21-5 | Line CCDs)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="650" y="300" width="130" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="pbs-06" value="&lt;b&gt;PBS-06&lt;/b&gt;&lt;br/&gt;DAQ &amp;amp; RT Control&lt;br/&gt;&lt;i&gt;(21-6 | PXIe-1095/8881)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="800" y="300" width="145" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="pbs-07" value="&lt;b&gt;PBS-07&lt;/b&gt;&lt;br/&gt;WT Section &amp;amp; Model&lt;br/&gt;&lt;i&gt;(21-7 | Opt. Tender)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#cce5ff;strokeColor=#004c99;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="965" y="300" width="135" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="pbs-08" value="&lt;b&gt;PBS-08&lt;/b&gt;&lt;br/&gt;Operator PC &amp;amp; SW&lt;br/&gt;&lt;i&gt;(21-8 / 21-0.9)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="300" width="125" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="pbs-09" value="&lt;b&gt;PBS-09&lt;/b&gt;&lt;br/&gt;Safety &amp;amp; Interlocks&lt;br/&gt;&lt;i&gt;(E-Stop / Dump)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1265" y="300" width="125" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="pbs-10" value="&lt;b&gt;PBS-10&lt;/b&gt;&lt;br/&gt;Enabling Products&lt;br/&gt;&lt;i&gt;(Prototypes &amp;amp; Rigs)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;dashed=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="300" width="135" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Tier 2 Example under PBS-10 -->
+        <mxCell id="pbs-10-1" value="&lt;b&gt;PBS-10.1&lt;/b&gt;&lt;br/&gt;2-Coil Benchtop Prototype&lt;br/&gt;&lt;i&gt;(Masters EDU Rig)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1395" y="420" width="165" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="pbs-10-2" value="&lt;b&gt;PBS-10.2&lt;/b&gt;&lt;br/&gt;Force/Moment Calib. Rig&lt;br/&gt;&lt;i&gt;(&amp;amp; Capture Jigs)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1395" y="495" width="165" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Edges from Tier 0 to Tier 1 -->
+        <mxCell id="e-01" edge="1" parent="1" source="pbs-00" target="pbs-01" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-02" edge="1" parent="1" source="pbs-00" target="pbs-02" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-03" edge="1" parent="1" source="pbs-00" target="pbs-03" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-04" edge="1" parent="1" source="pbs-00" target="pbs-04" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-05" edge="1" parent="1" source="pbs-00" target="pbs-05" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-06" edge="1" parent="1" source="pbs-00" target="pbs-06" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-07" edge="1" parent="1" source="pbs-00" target="pbs-07" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-08" edge="1" parent="1" source="pbs-00" target="pbs-08" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-09" edge="1" parent="1" source="pbs-00" target="pbs-09" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-10" edge="1" parent="1" source="pbs-00" target="pbs-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-10-1" edge="1" parent="1" source="pbs-10" target="pbs-10-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-10-2" edge="1" parent="1" source="pbs-10-1" target="pbs-10-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;dashed=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
