@@ -57,3 +57,5 @@
 1. **Stop-Test Rule:** If any safety trip triggers unexpectedly or hardware exceeds safe current/temp limits, halt test immediately and enter Safe State (`Mode 7`).
 2. **Logging:** Record discrepancies in the As-Run Report section of `Test_Procedure_and_Report_Template.md` and link in the RVM `Discrepancy_Ref` column.
 3. **Disposition:** Fix & Retest (preferred), Modify Design (`Engineering_Change_Log.csv`), or Formal Waiver (approved by supervisor if MOE/safety is uncompromised).
+
+*Source: `ICL_MSBS_GitHub/Systems_Engineering/08_Verification_and_Validation/VV_Plan_Template.md` (branch `se/design`).*

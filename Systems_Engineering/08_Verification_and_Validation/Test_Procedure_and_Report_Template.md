@@ -44,3 +44,5 @@
 - **Executed By:** ___________________ **Date:** ___________
 - **Reviewed / Accepted By (if Gate-critical):** ___________________ **Final Outcome:** `[ ] PASS  [ ] FAIL  [ ] WAIVED`
 - **RVM Updated?** `[ ] Yes — Evidence_Link & Status updated in Requirements_and_Verification_Matrix.csv`
+
+*Source: `ICL_MSBS_GitHub/Systems_Engineering/08_Verification_and_Validation/Test_Procedure_and_Report_Template.md` (branch `se/design`).*

@@ -10,7 +10,10 @@ Use this checklist as our step-by-step working roadmap.
 - [x] **0.1 GitHub Connection:** Created branch `se/design` cleanly off `master` with folder `Systems_Engineering/` inside `ICL_MSBS_GitHub` (outside OneDrive to prevent multi-PC `.git` conflicts) and removed duplicate starter files from OneDrive.
 - [x] **0.2 Check Editable Diagrams:** Confirmed `03_PBS_and_Architecture/MSBS_PBS_Template.drawio` renders cleanly in draw.io Desktop.
 - [x] **0.3 Tidy References:** Moved `NASA_Expanded_SE_Handbook_Vol1.pdf` and `Vol2.pdf` into OneDrive `21-0 Systems Engineering/00_References/` (not duplicated in Git).
-- [x] **0.4 Persistent Context, Unified Updater & Readable Exports:** Added `README.md`, merged `SE_Methodology_and_FAQ.md`, and built `tools/se_update.py` (full SE audit + `SE_Health_Report.md` + automated Word `.docx` sync).
+- [x] **0.4 Persistent Context, Unified Auditor & Google Docs/Sheets Setup:** Added `README.md`, merged `SE_Methodology_and_FAQ.md`, built `tools/se_update.py` (`SE_Health_Report.md`), removed Word `.docx` exports, and created the Master Tabbed Google Doc + Master Tabbed Google Sheet hyperlinked in both GitHub and OneDrive.
+- [ ] **0.5 Pre-Allocation SE & PBS Setup Sign-Off (Complete BEFORE starting Phase 1.4 System Allocation!):**
+  - [ ] Inspect the Master Google Doc & Master Google Sheet via the links in `README.md` / OneDrive shortcuts and confirm formatting & tab layout work well for you and your supervisor.
+  - [ ] Review the 7-item Pre-Allocation PBS Completeness Checklist inside `03_PBS_and_Architecture/PBS_and_Architecture_Template.md` §0 (`PBS-01 FRAME` optical decoupling for `SENS`, `PBS-11 ELEC` boundary, whether `Test Model + Magnet Core` splits into `PBS-12 MODEL`, backlighting under `SENS`, catch-net owner, EMI cable segregation, narrow `PC` scope).
 
 ---
 
@@ -20,14 +23,15 @@ Use this checklist as our step-by-step working roadmap.
 - [ ] **1.1 Finalize `SEMP_Template.md` (Process, Data Mgmt & Conventions — NO TPM numbers locked yet):**
   - [ ] Fill in supervisor, lab technician, and Masters student names/roles.
   - [ ] Confirm Gate 1-4 tabletop review format and sign-off criteria.
-  - [ ] Lock single readable-export tool choice: keep **automated Word `.docx` in OneDrive** OR switch completely to **Google Docs + Google Sheets** (never both).
+  - [ ] Confirm Google Docs + Google Sheets data-management sync rules in `SEMP_Template.md` §6.
 - [ ] **1.2 Complete `ConOps_Template.md` (Stakeholders, MOEs, Modes & Context):**
   - [ ] Fill in Stakeholder Register (`STK-01`..`STK-05`), Needs/Goals/Objectives (NGOs), and **Measures of Effectiveness (`MOE-01`..`MOE-04`)**.
   - [ ] Define the parametric wind-tunnel sizing envelope (**1 m baseline** vs. smaller fallback tunnel if budget-constrained) and shared-tunnel operating constraints.
   - [ ] Finalize Operational Modes (Idle, Startup/BIT, Levitation, Wind-On Static, Future Dynamic envelope, Cooldown) and all **10 Emergency/Fault Scenarios (`FLT-01`..`FLT-10`)**.
   - [ ] Draw the System Context / Black-Box diagram in draw.io (treating Magnetic + Power Circuit cleanly as a block and showing **100% of External Interfaces**).
 - [ ] **1.3 Lock Tier 0/1 `PBS`, Functional Allocation & Phase 1 Interfaces (`03_` & `05_`):**
-  - [ ] Confirm Tier 1 Physical PBS boundaries in `PBS_Register.csv` & `MSBS_PBS_Template.drawio` (`COIL`, `PWR_AMP`, narrow `PC` interacting with `CTL` & loosely `WT` only; decide whether general electrical breakers/RCDs/isolators/capacitors get standalone `PBS-11` `ELEC` or Tier 2 under `PBS-03`; confirm standalone `PBS-09 SAF` and `Test Model / Core` placement).
+  - [ ] Close all 7 items in the Pre-Allocation PBS Readiness Checklist (`03_PBS_and_Architecture/PBS_and_Architecture_Template.md` §0): lock `PBS-01` (`FRAME`) incl. optical decoupling decision for `SENS`, `PBS-11` (`ELEC`), narrow `PBS-08` (`PC`), standalone `PBS-09` (`SAF`), and decide whether `Test Model + Magnet Core` splits into `PBS-12` (`MODEL`).
+  - [ ] Update `MSBS_PBS_Template.drawio` to include `PBS-11` (`ELEC`) and any Step 1.3 changes.
   - [ ] Complete the lightweight Functional Flow (`F-01`..`F-08`) and Function-to-PBS Allocation Table (`PBS_and_Architecture_Template.md`).
   - [ ] Build the draw.io Signal, Power, Thermal & Physical Flow diagram (evolving `MSBS Architecture.png`).
   - [ ] Complete **External Interfaces** in `Interface_Register.csv` and the **Tier 1 Internal N² Connectivity Matrix** in `N2_Interface_Matrix_Template.csv` (detailed internal pinouts/ICDs wait until Phase 2).

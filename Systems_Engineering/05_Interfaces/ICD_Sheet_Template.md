@@ -1,7 +1,7 @@
 # Interface Control Document (ICD) Sheet — Template
 
 > **Interface ID:** `IF-###` *(must match `Interface_Register.csv` and `RVM`)*  
-> **Between:** `[PBS-XX Subsystem A]` $\longleftrightarrow$ `[PBS-YY Subsystem B / External Facility]`  
+> **Between:** `[PBS-XX Subsystem A]` ↔ `[PBS-YY Subsystem B / External Facility]`  
 > **Domain(s):** `[ ] Mechanical  [ ] Electrical Power  [ ] Signal/Data  [ ] Magnetic/EMI  [ ] Thermal/Fluid  [ ] Optical  [ ] Safety`  
 > **Status:** `DRAFT / FROZEN (Gate 2) / VERIFIED (Gate 3)` | **Version:** `v0.1`
 
@@ -9,7 +9,7 @@
 
 ## 1. Interface Purpose & Functional Flow Link
 - **What crosses this boundary?** *(Energy, current, coolant, optical beam, digital/analog signal, mechanical reaction load)*
-- **Linked Functional Flow(s):** *(e.g., `F-03` $\rightarrow$ `F-04`)*
+- **Linked Functional Flow(s):** *(e.g., `F-03` → `F-04`)*
 - **Linked RVM Interface Requirements:** *(List `IF-###` / `SUB-###` IDs — do not duplicate full text if already in RVM; reference them here.)*
 
 ---
@@ -56,3 +56,5 @@
 ## 4. Interface Verification Plan (Gate 3)
 - **Pre-mating checks:** *(e.g., pinout continuity, insulation resistance, pressure/leak test, CAD clash check)*
 - **Integrated verification procedure:** *(Pointer to `PROC-###`)*
+
+*Source: `ICL_MSBS_GitHub/Systems_Engineering/05_Interfaces/ICD_Sheet_Template.md` (branch `se/design`).*

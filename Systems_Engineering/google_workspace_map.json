@@ -1,0 +1,39 @@
+{
+  "google_doc": {
+    "title": "ICL MSBS — Systems Engineering Handbook",
+    "id": "120eNa_rJOdZZI55TP34qpCwM1xLz4vmnFLTjHHKRiiA",
+    "url": "https://docs.google.com/document/d/120eNa_rJOdZZI55TP34qpCwM1xLz4vmnFLTjHHKRiiA/edit",
+    "tabs": [
+      {"title": "Home & Context", "file": "README.md", "tab_id": "t.0", "url": "https://docs.google.com/document/d/120eNa_rJOdZZI55TP34qpCwM1xLz4vmnFLTjHHKRiiA/edit?tab=t.0"},
+      {"title": "SE Health Report", "file": "SE_Health_Report.md", "tab_id": "t.k98mbm7eg06j", "url": "https://docs.google.com/document/d/120eNa_rJOdZZI55TP34qpCwM1xLz4vmnFLTjHHKRiiA/edit?tab=t.k98mbm7eg06j"},
+      {"title": "TODO Roadmap", "file": "TODO_ROADMAP.md", "tab_id": "t.r7h9jg7dk3s1", "url": "https://docs.google.com/document/d/120eNa_rJOdZZI55TP34qpCwM1xLz4vmnFLTjHHKRiiA/edit?tab=t.r7h9jg7dk3s1"},
+      {"title": "SEMP", "file": "01_SEMP/SEMP_Template.md", "tab_id": "t.8leidoilvrx", "url": "https://docs.google.com/document/d/120eNa_rJOdZZI55TP34qpCwM1xLz4vmnFLTjHHKRiiA/edit?tab=t.8leidoilvrx"},
+      {"title": "Methodology & FAQ", "file": "01_SEMP/SE_Methodology_and_FAQ.md", "tab_id": "t.ymz4xtepyg8d", "url": "https://docs.google.com/document/d/120eNa_rJOdZZI55TP34qpCwM1xLz4vmnFLTjHHKRiiA/edit?tab=t.ymz4xtepyg8d"},
+      {"title": "ConOps", "file": "02_ConOps_and_Stakeholders/ConOps_Template.md", "tab_id": "t.1gkc1em1r2av", "url": "https://docs.google.com/document/d/120eNa_rJOdZZI55TP34qpCwM1xLz4vmnFLTjHHKRiiA/edit?tab=t.1gkc1em1r2av"},
+      {"title": "PBS & Architecture", "file": "03_PBS_and_Architecture/PBS_and_Architecture_Template.md", "tab_id": "t.qfbdus4wj3lm", "url": "https://docs.google.com/document/d/120eNa_rJOdZZI55TP34qpCwM1xLz4vmnFLTjHHKRiiA/edit?tab=t.qfbdus4wj3lm"},
+      {"title": "ICD Template", "file": "05_Interfaces/ICD_Sheet_Template.md", "tab_id": "t.u4s0ktpa6sgl", "url": "https://docs.google.com/document/d/120eNa_rJOdZZI55TP34qpCwM1xLz4vmnFLTjHHKRiiA/edit?tab=t.u4s0ktpa6sgl"},
+      {"title": "Trade Study Template", "file": "06_Decisions_and_Trades/Trade_Study_Template.md", "tab_id": "t.q9zugevek1b3", "url": "https://docs.google.com/document/d/120eNa_rJOdZZI55TP34qpCwM1xLz4vmnFLTjHHKRiiA/edit?tab=t.q9zugevek1b3"},
+      {"title": "V&V Plan", "file": "08_Verification_and_Validation/VV_Plan_Template.md", "tab_id": "t.p4felekzucgp", "url": "https://docs.google.com/document/d/120eNa_rJOdZZI55TP34qpCwM1xLz4vmnFLTjHHKRiiA/edit?tab=t.p4felekzucgp"},
+      {"title": "Test Procedure", "file": "08_Verification_and_Validation/Test_Procedure_and_Report_Template.md", "tab_id": "t.mlz91nui7fwq", "url": "https://docs.google.com/document/d/120eNa_rJOdZZI55TP34qpCwM1xLz4vmnFLTjHHKRiiA/edit?tab=t.mlz91nui7fwq"},
+      {"title": "Commissioning SOP", "file": "08_Verification_and_Validation/Commissioning_and_SOP_Template.md", "tab_id": "t.qr2fkuxnxc0c", "url": "https://docs.google.com/document/d/120eNa_rJOdZZI55TP34qpCwM1xLz4vmnFLTjHHKRiiA/edit?tab=t.qr2fkuxnxc0c"},
+      {"title": "Gate Checklists", "file": "09_Gate_Reviews/Gate_Review_Checklist_Template.md", "tab_id": "t.estntmmx9r5s", "url": "https://docs.google.com/document/d/120eNa_rJOdZZI55TP34qpCwM1xLz4vmnFLTjHHKRiiA/edit?tab=t.estntmmx9r5s"},
+      {"title": "Changelog", "file": "CHANGELOG.md", "tab_id": "t.r97i9mkkyg1q", "url": "https://docs.google.com/document/d/120eNa_rJOdZZI55TP34qpCwM1xLz4vmnFLTjHHKRiiA/edit?tab=t.r97i9mkkyg1q"}
+    ]
+  },
+  "google_sheet": {
+    "title": "ICL MSBS — Systems Engineering Registers",
+    "id": "1NlnvDPC7JG-6wMLw9MMfdeh5-_m04bSskfsn-6DdBJ0",
+    "url": "https://docs.google.com/spreadsheets/d/1NlnvDPC7JG-6wMLw9MMfdeh5-_m04bSskfsn-6DdBJ0/edit",
+    "tabs": [
+      {"title": "RVM", "file": "04_Requirements_and_RVM/Requirements_and_Verification_Matrix.csv", "sheet_id": 0, "url": "https://docs.google.com/spreadsheets/d/1NlnvDPC7JG-6wMLw9MMfdeh5-_m04bSskfsn-6DdBJ0/edit#gid=0"},
+      {"title": "PBS", "file": "03_PBS_and_Architecture/PBS_Register.csv", "sheet_id": 20962458, "url": "https://docs.google.com/spreadsheets/d/1NlnvDPC7JG-6wMLw9MMfdeh5-_m04bSskfsn-6DdBJ0/edit#gid=20962458"},
+      {"title": "N2_Matrix", "file": "05_Interfaces/N2_Interface_Matrix_Template.csv", "sheet_id": 456142288, "url": "https://docs.google.com/spreadsheets/d/1NlnvDPC7JG-6wMLw9MMfdeh5-_m04bSskfsn-6DdBJ0/edit#gid=456142288"},
+      {"title": "Interfaces", "file": "05_Interfaces/Interface_Register.csv", "sheet_id": 369475084, "url": "https://docs.google.com/spreadsheets/d/1NlnvDPC7JG-6wMLw9MMfdeh5-_m04bSskfsn-6DdBJ0/edit#gid=369475084"},
+      {"title": "Decisions", "file": "06_Decisions_and_Trades/Engineering_Decision_Log.csv", "sheet_id": 945470140, "url": "https://docs.google.com/spreadsheets/d/1NlnvDPC7JG-6wMLw9MMfdeh5-_m04bSskfsn-6DdBJ0/edit#gid=945470140"},
+      {"title": "Risks", "file": "07_Risks_and_Safety/Risk_Register_Template.csv", "sheet_id": 1987145398, "url": "https://docs.google.com/spreadsheets/d/1NlnvDPC7JG-6wMLw9MMfdeh5-_m04bSskfsn-6DdBJ0/edit#gid=1987145398"},
+      {"title": "Safety_Faults", "file": "07_Risks_and_Safety/Safety_and_Fault_Management_Template.csv", "sheet_id": 314549276, "url": "https://docs.google.com/spreadsheets/d/1NlnvDPC7JG-6wMLw9MMfdeh5-_m04bSskfsn-6DdBJ0/edit#gid=314549276"},
+      {"title": "TPMs", "file": "01_SEMP/TPM_Tracker_Template.csv", "sheet_id": 582196419, "url": "https://docs.google.com/spreadsheets/d/1NlnvDPC7JG-6wMLw9MMfdeh5-_m04bSskfsn-6DdBJ0/edit#gid=582196419"},
+      {"title": "Change_Log", "file": "09_Gate_Reviews/Engineering_Change_Log.csv", "sheet_id": 1461789315, "url": "https://docs.google.com/spreadsheets/d/1NlnvDPC7JG-6wMLw9MMfdeh5-_m04bSskfsn-6DdBJ0/edit#gid=1461789315"}
+    ]
+  }
+}

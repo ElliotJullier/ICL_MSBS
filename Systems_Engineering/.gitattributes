@@ -1,0 +1,4 @@
+# Enforce LF line endings for Markdown so Google Docs sync (gdocs) never hits CRLF index shifts
+*.md text eol=lf
+*.py text eol=lf
+*.json text eol=lf

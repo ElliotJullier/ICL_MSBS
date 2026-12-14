@@ -13,8 +13,7 @@ MatLab/MagCalc_And_FieldPlot/tests/preview/
 __pycache__/
 *.pyc
 
-# Systems Engineering generated local Word exports and Office temp files
-Systems_Engineering/docx_exports/
+# Systems Engineering office temp files
 ~$*.docx
 ~$*.xlsx
 ~$*.pptx

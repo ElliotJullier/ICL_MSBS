@@ -1,24 +1,23 @@
 #!/usr/bin/env python3
 """
-MSBS Unified Systems Engineering Updater & Health Auditor (tools/se_update.py)
+MSBS Unified Systems Engineering Auditor & Report Generator (tools/se_update.py)
 
-One-command automation script that keeps the lightweight SE framework consistent,
-auditable, and readable without manual busywork:
+Zero-dependency local Python 3 script that audits the entire Git-tracked SE
+framework in <1 second and generates the unified root SE_Health_Report.md:
   1. Audits Requirements & Verification Matrix (RVM) + SHA-256 suspect links.
   2. Audits PBS hierarchy & verifies SUB-<CODE>-### IDs match PBS_Register.csv.
   3. Audits Function -> Physical PBS allocation from PBS_and_Architecture_Template.md.
   4. Cross-checks Interface_Register.csv against N2_Interface_Matrix_Template.csv.
   5. Audits Safety Hazard -> SAF-### coverage and TPM -> SYS-### links.
   6. Generates unified root report: SE_Health_Report.md.
-  7. Automatically exports all Markdown docs (including SE_Health_Report.md)
-     to styled Microsoft Word (.docx) copies and prunes stale .docx files.
+  7. To push synced tabs to the Master Google Doc & Google Sheet defined in
+     google_workspace_map.json, ask Antigravity to sync via its `gdocs`/`gsheets`
+     plugins (since plugin OAuth credentials are managed by Antigravity).
 
 Usage (from Systems_Engineering/ directory):
-  python tools/se_update.py                  # Full audit + report + Word export
+  python tools/se_update.py                  # Full local audit & SE_Health_Report.md
   python tools/se_update.py --update-hashes  # Refresh Content_Hash (keeps suspect flags)
   python tools/se_update.py --accept-links   # Refresh Content_Hash AND sync parent hashes
-  python tools/se_update.py --no-docx        # Audit & report only (skip Word export)
-  python tools/se_update.py --docx-out PATH  # Override Word export directory
 """
 
 from __future__ import annotations
@@ -42,10 +41,6 @@ DEC_PATH = ROOT / "06_Decisions_and_Trades" / "Engineering_Decision_Log.csv"
 SAF_PATH = ROOT / "07_Risks_and_Safety" / "Safety_and_Fault_Management_Template.csv"
 TPM_PATH = ROOT / "01_SEMP" / "TPM_Tracker_Template.csv"
 REPORT_PATH = ROOT / "SE_Health_Report.md"
-
-DEFAULT_ONEDRIVE_WORD_OUT = Path(
-    r"c:\Users\'ej221'\OneDrive - Imperial College London\PhD\21 Design and Procurement\21-0 Systems Engineering\Word_Copies"
-)
 
 
 def read_csv(path: Path) -> tuple[list[str], list[dict[str, str]]]:
@@ -104,7 +99,6 @@ def extract_pbs_prefix(header_label: str) -> str:
 
 
 def parse_function_allocation_table(md_path: Path) -> list[tuple[str, str, list[str]]]:
-    """Parse | `F-01` | Function | `PBS-05` (+ `PBS-06`) | ... | rows from PBS_and_Architecture_Template.md."""
     if not md_path.exists():
         return []
     results: list[tuple[str, str, list[str]]] = []
@@ -125,7 +119,6 @@ def parse_function_allocation_table(md_path: Path) -> list[tuple[str, str, list[
 
 
 def parse_n2_matrix(n2_path: Path) -> list[tuple[str, str, str]]:
-    """Return list of non-empty off-diagonal (source_pbs, target_pbs, description) tuples."""
     if not n2_path.exists():
         return []
     interactions: list[tuple[str, str, str]] = []
@@ -149,23 +142,12 @@ def parse_n2_matrix(n2_path: Path) -> list[tuple[str, str, str]]:
     return interactions
 
 
-def resolve_docx_out(override: Path | None) -> Path:
-    if override:
-        return override
-    if DEFAULT_ONEDRIVE_WORD_OUT.parent.exists():
-        return DEFAULT_ONEDRIVE_WORD_OUT
-    return ROOT / "docx_exports"
-
-
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Unified MSBS SE Auditor, Report Generator & Word Exporter.")
+    parser = argparse.ArgumentParser(description="Unified MSBS SE Auditor & Report Generator.")
     parser.add_argument("--update-hashes", action="store_true", help="Refresh Content_Hash in RVM CSV.")
     parser.add_argument("--accept-links", action="store_true", help="Refresh Content_Hash AND sync Parent_Hashes_At_Link.")
-    parser.add_argument("--no-docx", action="store_true", help="Skip exporting Markdown files to Word (.docx).")
-    parser.add_argument("--docx-out", type=Path, default=None, help="Custom output folder for Word (.docx) exports.")
     args = parser.parse_args()
 
-    # Load all registers
     rvm_fields, rvm_rows = read_csv(RVM_PATH)
     if not rvm_fields:
         print(f"ERROR: Could not read {RVM_PATH}", file=sys.stderr)
@@ -177,14 +159,11 @@ def main() -> int:
     _, saf_rows = read_csv(SAF_PATH)
     _, tpm_rows = read_csv(TPM_PATH)
 
-    # Buckets by domain
     errors: dict[str, list[str]] = defaultdict(list)
     warnings: dict[str, list[str]] = defaultdict(list)
     suspect_links: list[str] = []
 
-    # ------------------------------------------------------------------
     # 1. PBS & Subsystem Code Audit
-    # ------------------------------------------------------------------
     pbs_by_id: dict[str, dict[str, str]] = {}
     code_by_pbs: dict[str, str] = {}
     seen_codes: set[str] = set()
@@ -218,9 +197,7 @@ def main() -> int:
     valid_if = {r["Interface_ID"].strip() for r in if_rows if r.get("Interface_ID")}
     valid_dec = {r["Decision_ID"].strip() for r in dec_rows if r.get("Decision_ID")}
 
-    # ------------------------------------------------------------------
     # 2. Requirements & SHA-256 Bidirectional Traceability Audit
-    # ------------------------------------------------------------------
     computed_hashes: dict[str, str] = {}
     req_by_id: dict[str, dict[str, str]] = {}
 
@@ -272,7 +249,6 @@ def main() -> int:
         dec_id = row.get("Decision_ID", "").strip()
         parents = split_ids(row.get("Parent_IDs", ""))
 
-        # Content hash check
         stored_hash = row.get("Content_Hash", "").strip()
         live_hash = computed_hashes[rid]
         if not stored_hash:
@@ -282,7 +258,6 @@ def main() -> int:
                 f"`{rid}` text changed since last hash update (`{stored_hash}` -> `{live_hash}`; run `--update-hashes`)."
             )
 
-        # PBS & Subsystem_Code convention check
         if not pbs_id:
             errors["RVM"].append(f"`{rid}` is missing `Allocated_PBS_ID`.")
         elif pbs_id not in valid_pbs:
@@ -296,14 +271,12 @@ def main() -> int:
                     f"has official code `{expected_code}` in `PBS_Register.csv`."
                 )
 
-        # Interface & Decision links
         if if_id and if_id not in valid_if:
             errors["RVM"].append(f"`{rid}` references unknown `Interface_ID`: `{if_id}`.")
         for did in split_ids(dec_id):
             if valid_dec and did not in valid_dec:
                 warnings["RVM"].append(f"`{rid}` references unknown `Decision_ID`: `{did}`.")
 
-        # Parent traceability & SHA-256 suspect links
         recorded_parent_hashes = parse_hash_map(row.get("Parent_Hashes_At_Link", ""))
         if not parents and level.lower() not in {"stakeholder", "moe"}:
             warnings["RVM"].append(f"`{rid}` ({level}) has no `Parent_IDs` (orphan check).")
@@ -327,7 +300,6 @@ def main() -> int:
                         f"but `{pid}` is now `{expected_h}` -- review `{rid}` and its test!"
                     )
 
-        # Verification fields & TBDs
         if not row.get("Verification_Method", "").strip():
             warnings["RVM"].append(f"`{rid}` is missing `Verification_Method`.")
         if not row.get("Verification_Owner", "").strip():
@@ -343,9 +315,7 @@ def main() -> int:
         ):
             warnings["RVM"].append(f"System req `{rid}` has no allocated/derived child requirements yet.")
 
-    # ------------------------------------------------------------------
     # 3. Function -> Physical PBS Allocation Audit
-    # ------------------------------------------------------------------
     func_allocs = parse_function_allocation_table(PBS_ARCH_PATH)
     allocated_pbs_nodes: set[str] = set()
     if not func_allocs:
@@ -359,15 +329,12 @@ def main() -> int:
             else:
                 allocated_pbs_nodes.add(p)
 
-    unmapped_tier1 = sorted(operational_tier1_pbs - allocated_pbs_nodes)
-    for p in unmapped_tier1:
+    for p in sorted(operational_tier1_pbs - allocated_pbs_nodes):
         warnings["Func->PBS"].append(
             f"Operational Tier 1 node `{p}` ({pbs_by_id[p].get('Name','')}) has no allocated function (`F-##`) yet."
         )
 
-    # ------------------------------------------------------------------
     # 4. Interfaces & N2 Matrix Cross-Check
-    # ------------------------------------------------------------------
     reg_pairs_undirected: set[tuple[str, str]] = set()
     for r in if_rows:
         iid = r.get("Interface_ID", "").strip()
@@ -394,16 +361,13 @@ def main() -> int:
     for src, tgt, desc in n2_interactions:
         n2_pairs_undirected[tuple(sorted((src, tgt)))].append(f"{src} -> {tgt}: {desc}")
 
-    missing_if_pairs = sorted(set(n2_pairs_undirected.keys()) - reg_pairs_undirected)
-    for pair in missing_if_pairs:
+    for pair in sorted(set(n2_pairs_undirected.keys()) - reg_pairs_undirected):
         flows = "; ".join(n2_pairs_undirected[pair])
         warnings["Interfaces"].append(
             f"N² interaction `{pair[0]} <-> {pair[1]}` has no `IF-###` entry in `Interface_Register.csv` yet ({flows})."
         )
 
-    # ------------------------------------------------------------------
     # 5. Safety Hazard -> SAF-### Coverage Audit
-    # ------------------------------------------------------------------
     for r in saf_rows:
         hid = r.get("HAZ_ID", "").strip()
         sreq = r.get("Derived_Safety_Req_ID", "").strip()
@@ -416,9 +380,7 @@ def main() -> int:
                 if sid not in req_by_id:
                     errors["Safety"].append(f"Hazard `{hid}` references missing RVM requirement `{sid}`.")
 
-    # ------------------------------------------------------------------
     # 6. TPM -> SYS-### Link & Margin Alert Audit
-    # ------------------------------------------------------------------
     for r in tpm_rows:
         tid = r.get("TPM_ID", "").strip()
         lreq = r.get("Linked_Req_ID", "").strip()
@@ -432,9 +394,7 @@ def main() -> int:
         if alert.lower() in {"red", "yellow", "amber"}:
             warnings["TPMs"].append(f"`{tid}` ({r.get('Parameter_Name','')}) margin alert is **{alert}**.")
 
-    # ------------------------------------------------------------------
     # Build Unified SE_Health_Report.md
-    # ------------------------------------------------------------------
     domains = ["RVM", "PBS", "Func->PBS", "Interfaces", "Safety", "TPMs"]
     total_errors = sum(len(errors[d]) for d in domains)
     total_warnings = sum(len(warnings[d]) for d in domains)
@@ -449,7 +409,7 @@ def main() -> int:
     lines = [
         "# MSBS Systems Engineering Health & Traceability Report",
         "",
-        f"> **Auto-generated by `tools/se_update.py`** on `{now}` — *Do not hand-edit; update the source CSVs/Markdown and re-run `python tools/se_update.py`.*",
+        f"Auto-generated by `tools/se_update.py` on `{now}` — do not hand-edit; update the source CSVs/Markdown and re-run `python tools/se_update.py`.",
         "",
         "## 1. Executive Health Dashboard",
         "",
@@ -501,50 +461,41 @@ def main() -> int:
 
     lines.extend(["", "## 4. Errors (Must Fix Before Gate Lock)"])
     any_err = False
+    err_rows = []
     for d in domains:
         for e in errors[d]:
-            lines.append(f"- [ ] **[{d}]** {e}")
+            err_rows.append(f"| **{d}** | {e} |")
             any_err = True
-    if not any_err:
-        lines.append("- None. All structural links, codes, and IDs are valid.")
+    if any_err:
+        lines.extend(["", "| Domain | Error |", "| :--- | :--- |"] + err_rows)
+    else:
+        lines.append("None. All structural links, codes, and IDs are valid.")
 
     lines.extend(["", "## 5. Suspect Links (SHA-256 Parent Change Check)"])
     if suspect_links:
-        for s in suspect_links:
-            lines.append(f"- [ ] {s}")
+        lines.extend(["", "| Suspect Link |", "| :--- |"] + [f"| {s} |" for s in suspect_links])
     else:
-        lines.append("- None (all parent-child links are synced).")
+        lines.append("None (all parent-child links are synced).")
 
     lines.extend(["", "## 6. Open Warnings & Phase 1/2 Completeness TODOs"])
     any_warn = False
+    warn_rows = []
     for d in domains:
-        if warnings[d]:
-            lines.append(f"### {d} ({len(warnings[d])})")
-            for w in warnings[d]:
-                lines.append(f"- [ ] {w}")
+        for w in warnings[d]:
+            warn_rows.append(f"| {d} | {w} |")
             any_warn = True
-    if not any_warn:
-        lines.append("- None.")
+    if any_warn:
+        lines.extend(["", "| Domain | Open Item |", "| :--- | :--- |"] + warn_rows)
+    else:
+        lines.append("None.")
 
-    lines.append("")
-    REPORT_PATH.write_text("\n".join(lines), encoding="utf-8")
+    lines.extend(["", "*Source: `ICL_MSBS_GitHub/Systems_Engineering/SE_Health_Report.md` (branch `se/design`).*", ""])
+    REPORT_PATH.write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
     print(f"SE Health Report written -> {REPORT_PATH.name}")
     print(f"  Errors: {total_errors} | Suspect Links: {len(suspect_links)} | Warnings/TODOs: {total_warnings}")
     if modified_csv:
         print("  Updated SHA-256 hashes in Requirements_and_Verification_Matrix.csv")
-
-    # ------------------------------------------------------------------
-    # 7. Auto-Export Word (.docx) Copies with Stale-File Pruning
-    # ------------------------------------------------------------------
-    if not args.no_docx:
-        sys.path.insert(0, str(ROOT / "tools"))
-        from export_docx import export_markdown_to_docx  # noqa: E402
-
-        docx_out = resolve_docx_out(args.docx_out)
-        print(f"Syncing formatted Word (.docx) copies -> {docx_out} ...")
-        exported = export_markdown_to_docx(docx_out, prune=True)
-        print(f"  Synced {len(exported)} Word document(s) (stale .docx files pruned).")
 
     return 1 if total_errors else 0
 

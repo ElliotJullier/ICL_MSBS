@@ -71,15 +71,21 @@
 | `PBS-08` | `PC` | Operator PC & Host Software | `21-8 PC Hardware` | `SUB-PC-001` |
 | `PBS-09` | `SAF` | Safety & Interlock Subsystem | *(Confirm at Gate 1)* | `SAF-001` |
 | `PBS-10` | `ENAB` | Enabling Products (Benchtop EDU, Cal Rig, Jigs) | `N/A` | `ENAB-001` |
-| *(Proposed)* `PBS-11` | `ELEC` | *Electrical Power Distribution & Conditioning* | *(Confirm at Gate 1)* | `SUB-ELEC-001` |
+| `PBS-11` | `ELEC` | Electrical Power Distribution, Grounding & Conditioning | *(Confirm at Gate 1)* | `SUB-ELEC-001` |
+| *(Evaluate at 1.3)* `PBS-12` | `MODEL` | *Test Model & Permanent Magnet Core (split from `WT`?)* | *(Confirm at Gate 1)* | `SUB-MODEL-001` |
 
-### 3.2 Should General Electrical Hardware (Breakers, RCDs, Isolators, Capacitor Bank) Be Separate from `PWR_AMP`?
-**Question:** *Do we need a more general electrical subsystem (breakers, RCDs, etc.), or should that be included in `PWR_AMP`?*
-
-**Recommendation:** **Separate it into `PBS-11` (`ELEC` — Electrical Power Distribution & Conditioning)** rather than burying breakers/RCDs inside `PBS-03` (`PWR_AMP`).
-- **Why:** `PBS-03` (`PWR_AMP`) is a **Tendered Supplier Package** for the 10x power amplifiers. In contrast, 3-phase main isolators, MCBs/MCCBs, RCDs, contactors, distribution panels, cabling, and any reactive-power capacitor bank are **Imperial Estates / electrical contractor / COTS Buy items**.
-- **Practical Benefit:** Keeping `PBS-03` (`PWR_AMP`) strictly for the amplifiers means you can filter `Allocated_PBS_ID == PBS-03` and hand that exact requirement list straight to amplifier vendors with zero unrelated building-electrical clutter — while `PBS-11` (`ELEC`) cleanly owns mains protection, RCD coordination, earthing/bonding, and power-factor correction.
-- *(Alternative if you want fewer Tier 1 boxes: keep a single `PBS-03` Power Subsystem and split at Tier 2 into `PBS-03.1 PWR_AMP [Tender]` and `PBS-03.2 ELEC [COTS/Estates]`. Confirm your preference at Step 1.3!)*
+### 3.2 `PBS-11` (`ELEC`), `PBS-01` (`FRAME`), and Potentially Missing Subsystems
+- **Why `PBS-11` (`ELEC`) Is Valuable Even Though It Feels Integration-Heavy:**
+  - `PBS-11` (`ELEC`) owns the real "balance-of-plant" hardware that otherwise falls through the cracks between the Power Amplifier vendor (`PBS-03` / `PWR_AMP`), Safety Interlocks (`PBS-09` / `SAF`), and Imperial Estates (`EXT`): **3-phase main isolator, MCBs/MCCBs, Type-B RCDs (essential for DC/PWM amplifiers), contactors, reactive-power capacitor bank, high-current cabling/busbars, EMC filters, HV/LV cable segregation, and star-point earthing/bonding.**
+  - Keeping `ELEC` separate keeps `PBS-03` (`PWR_AMP`) a 100% pure **Power Amplifier Tender Package** while forcing you to budget, procure, and verify all integration-heavy electrical glue before Gate 2!
+- **Supporting Frame (`PBS-01` / `FRAME`) Interfacing with `COIL`, `SENS`, and `WT`:**
+  - Already exists as **`PBS-01` (`FRAME`)** (`21-1 CAD`). It structurally supports the ~10–15 t coil assembly (`COIL`), aligns/supports the working section (`WT`), carries cooling manifolds (`COOL`) and E-stop mounts (`SAF`), and spreads loads to the lab floor (`EXT`).
+  - **Key MSBS Design Check (logged in `PBS_and_Architecture_Template.md` §0):** Explicitly decide whether the **position-sensing optical bench (`PBS-05` / `SENS`) must be mechanically & thermally decoupled** from the vibrating/heating coil frame so coil thermal expansion and electromagnetic vibration do not corrupt position measurements!
+- **Are Any Other Subsystems Missing? (Pre-Allocation Checklist in `PBS_and_Architecture_Template.md` §0):**
+  1. **Test Model & Permanent Magnet Core (`MODEL`):** Currently inside `PBS-07` (`WT`). Because the wind tunnel is shared (and working section may be tendered), evaluate splitting `MODEL` into its own Tier 1 node (`PBS-12`) at Step 1.3 so its magnetic, optical, aerodynamic, and capture-jig interfaces are cleanly tracked.
+  2. **Optical Backlighting / Illumination & Ambient Shrouding:** Confirm Tier 2 ownership under `PBS-05` (`SENS`) so power, thermal, and frame clearance aren't forgotten.
+  3. **Physical Model Catch / Arrestor & Optical Window Protection:** Confirm single Tier 1 owner (`PBS-07` vs. `PBS-09`) before allocating `SAF-` requirements.
+  4. **EMI/EMC Shielding & Segregated Cable Trays:** Confirm split between `PBS-11` (`ELEC` — cable/shield specs & earthing) and `PBS-01` (`FRAME` — tray/bracket mounting).
 
 ### 3.3 Scope of `PBS-08` (`PC` — Operator PC & Host Software)
 **Question:** *Since the PXIe-8881 controller handles real-time acquisition/control and the wind tunnel may be shared with other users, should `PC` interact with `CTL` and `WT` only?*
@@ -165,30 +171,30 @@ In ~15 seconds, `tools/se_update.py` automatically:
 3. **Checks Function -> Physical PBS Allocation:** Parses the Function-to-PBS table in `PBS_and_Architecture_Template.md` to catch **unallocated functions** ("functions without products") and **operational Tier 1 PBS nodes with no allocated function**.
 4. **Cross-Checks Interfaces & N² Matrix:** Compares `Interface_Register.csv` against `N2_Interface_Matrix_Template.csv` to flag N² interactions that are missing an `IF-###` entry (and vice versa), plus missing linked requirements/ICDs.
 5. **Checks Safety & TPM Coverage:** Verifies every runtime hazard (`HAZ-###`) links to a real `SAF-###` requirement in the RVM, and every `TPM-##` links to a real `SYS-` requirement.
-6. **Writes `SE_Health_Report.md`:** Produces one clean, timestamped dashboard report right at the root of `Systems_Engineering/`.
-7. **Syncs All Word (`.docx`) Exports Automatically:** Invokes `tools/export_docx.py` using a single unified stylesheet (Imperial Navy headings, bordered shaded tables, callout boxes, clean math/symbols) and **automatically deletes stale `.docx` files** whose source `.md` was removed or renamed.
+6. **Writes `SE_Health_Report.md`:** Produces one clean, timestamped dashboard report right at the root of `Systems_Engineering/` in under 1 second.
+7. **Google Docs & Google Sheets Sync:** Inside Antigravity, ask the assistant to sync updated tabs to the Master Google Doc (`ICL MSBS — Systems Engineering Handbook`) and Master Google Sheet (`ICL MSBS — Systems Engineering Registers`) using `google_workspace_map.json` (preserving supervisor comments via 3-way merge).
 
 ### 6.3 How We Ensure This Never Becomes "Shelfware"
 Systems engineering becomes shelfware when maintenance takes more effort than value gained. Four guardrails prevent that here:
-1. **Zero Manual Formatting or Cross-Checking:** You never format Word documents or hunt for broken IDs by hand — `python tools/se_update.py` does both in one 15-second run.
-2. **Run Only at Natural Checkpoints (Not Daily Bureaucracy):** Run `se_update.py` at the end of an SE working session, before supervisor meetings, or before releasing a tender/PO — never as a daily chore.
-3. **AI-Assisted Log Hygiene:** At the end of any work session, the AI checks `git diff`, verifies consistency across `README.md`, `SEMP_Template.md`, `TODO_ROADMAP.md`, and `CHANGELOG.md`, and lists every updated file automatically.
-4. **Direct Payoff for Procurement & Thesis:** Every file serves an immediate PhD output — `PBS-02` / `PBS-03` filters become your Coil & Power Amp tender specs, `SE_Health_Report.md` becomes your Gate review slide/pack, and `Engineering_Decision_Log.csv` writes your thesis methodology & justification chapters.
+1. **Zero Manual Formatting or Cross-Checking:** You never hunt for broken IDs or format tables by hand — `python tools/se_update.py` checks all 6 SE domains in <1 second and Google Docs/Sheets auto-fits tables and syncs tabs cleanly.
+2. **Run Only at Natural Checkpoints (Not Daily Bureaucracy):** Run `se_update.py` and sync Google Workspace at the end of an SE working session, before supervisor meetings, or before releasing a tender/PO — never as a daily chore.
+3. **AI-Assisted Log Hygiene:** At the end of any work session, the AI checks `git diff`, verifies consistency across `README.md`, `SEMP_Template.md`, `TODO_ROADMAP.md`, and `CHANGELOG.md`, syncs Google Docs/Sheets, and lists every updated file automatically.
+4. **Direct Payoff for Procurement & Thesis:** Every file serves an immediate PhD output — `PBS-02` / `PBS-03` filters become your Coil & Power Amp tender specs, `SE_Health_Report.md` becomes your Gate review dashboard, and `Engineering_Decision_Log.csv` writes your thesis methodology & justification chapters.
 
 ---
 
-## 7. Readable Exports: Word (`.docx`) vs. Google Docs & Sheets (Single-Tool Rule)
+## 7. Google Docs & Google Sheets Integration (Single-Tool Architecture — Word Removed)
 
-**Rule:** Use **EITHER** automated Word exports in OneDrive **OR** Google Docs + Google Sheets — **NEVER both**, to guarantee minimum duplication.
+**Decision Locked:** Use **Google Docs + Google Sheets ONLY** as the human-readable & collaborative layer (Microsoft Word `.docx` export and OneDrive `Word_Copies/` have been completely removed to enforce minimum duplication).
 
-| Dimension | Option A: Git (`.md`/`.csv`) + Auto Word (`.docx`) in OneDrive *(Current Default)* | Option B: Git (`.md`/`.csv`) + Google Docs & Google Sheets *(Remove Word Completely)* |
-| :--- | :--- | :--- |
-| **How It Integrates** | `python tools/se_update.py` automatically renders every `.md` -> clean `.docx` inside OneDrive `Word_Copies/` (one-way mirror). CSVs open directly in Excel if needed. | Remove `export_docx.py` and `Word_Copies/`. Track Google Doc/Sheet URLs in a small `doc_links` table in `README.md`/`SEMP`. Use the installed **Google Docs** + **Google Sheets** plugins to sync `.md` <-> Google Docs and `.csv` <-> Google Sheets. |
-| **Formatting & Comments** | Consistent single-CSS Word formatting; offline viewing; supervisor uses familiar Word Track Changes/Comments on Imperial OneDrive. | Live browser viewing & threaded comments on any PC/phone; Google Sheets adds dropdowns, color-coded RAG status & filters for RVM/Risks/TPMs. |
-| **Multi-PC Friction** | Zero cloud auth needed; runs offline via local Python + Word; OneDrive syncs `.docx` across PCs automatically. | Zero OneDrive sync lag; requires Google sign-in + internet, and sync is triggered via AI plugin rather than a local offline script. |
-| **Data/IP Consideration** | Stays 100% inside Imperial OneDrive + private GitHub repo. | Check whether Imperial College / supervisor prefers thesis & tender specs on OneDrive vs. Google Drive. |
-
-**Recommendation:** If you and your supervisor prefer **browser commenting + colour-coded Google Sheets** for the RVM/Risks/TPMs (and Google Drive is fine with Imperial IP policy), switching cleanly to **Option B** and deleting `export_docx.py` + `Word_Copies/` is very tidy. If you prefer **offline, one-command local sync staying 100% inside Imperial OneDrive**, keep **Option A**. We will keep Option A active until you give the word to switch!
+### How It Integrates Across GitHub, OneDrive & Google Workspace
+1. **Git (`ICL_MSBS_GitHub/Systems_Engineering/`) = Version-Controlled Master:** All `.md`, `.csv`, `.drawio`, `google_workspace_map.json`, and `tools/se_update.py` live in Git (branch `se/design` off `master`) so hashes, diffs, and `se_update.py` stay fast and reliable.
+2. **2 Clean Google Workspace Files (Tabbed — Zero Drive Clutter):**
+   - **1 Master Tabbed Google Doc** (`ICL MSBS — Systems Engineering Handbook`) holding every `.md` document as a cleanly formatted, deep-linkable tab (synced via `gdocs mutate sync --tab`, preserving supervisor comments via 3-way merge).
+   - **1 Master Tabbed Google Sheet** (`ICL MSBS — Systems Engineering Registers`) holding all 9 `.csv` matrices (`RVM`, `PBS`, `N2_Matrix`, `Interfaces`, `Decisions`, `Risks`, `Safety_Faults`, `TPMs`, `Change_Log`) as clean tabs for filtering, sorting, and live viewing.
+3. **Hyperlinks in BOTH GitHub & OneDrive (Zero Content Duplication):**
+   - **GitHub:** Every document and CSV in `Systems_Engineering/README.md` has its direct clickable Google Doc Tab or Google Sheet Tab URL (backed by `google_workspace_map.json`).
+   - **OneDrive (`21-0 Systems Engineering/`):** Holds ONLY `00_References/` (static NASA PDFs), `WHERE_ARE_THE_MASTER_FILES.txt`, and **2 clickable `.url` shortcuts** (`MSBS_SE_Handbook_GoogleDoc.url` and `MSBS_SE_Registers_GoogleSheet.url`) so you can open everything in 1 click from any PC!
 
 ---
 

@@ -90,3 +90,5 @@
 - **Operator Ergonomics & Setup:** *[Can 1 person safely insert/retrieve the model and run experiments?]*
 - **Access & Maintenance:** *[Optical window cleaning, sensor realignment, coolant top-up/flush, lifting/rigging for 10–15 t installation]*
 - **Decommissioning / Handover:** *[Safe discharge, disassembly, and documentation handover at end of PhD]*
+
+*Source: `ICL_MSBS_GitHub/Systems_Engineering/02_ConOps_and_Stakeholders/ConOps_Template.md` (branch `se/design`).*

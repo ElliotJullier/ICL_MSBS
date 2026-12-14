@@ -1,8 +1,8 @@
 # Systems Engineering Management Plan (SEMP) — MSBS PhD Project
 
-> **Document Status:** `DRAFT / TEMPLATE (v0.3)` — *Unfilled framework with preliminary context. Review and lock at Gate 1.*
+> **Document Status:** `DRAFT / TEMPLATE (v0.4)` — *Unfilled framework with preliminary context. Review and lock at Gate 1.*
 > **Baseline:** Pre-BL1 | **Owner:** Elliot Jullier | **Last Updated:** 2026-12-14
-> **Methodology Q&A, RVM Rules & Tailoring Rationale:** See [`SE_Methodology_and_FAQ.md`](SE_Methodology_and_FAQ.md) for full process guidance (PBS depth, physical vs. functional architecture, `PWR_AMP` vs. `ELEC`, MOE -> MOP -> TPM cascade, 5-step requirements completeness pathway, and Word vs. Google Docs/Sheets).
+> **Methodology Q&A, RVM Rules & Tailoring Rationale:** See [`SE_Methodology_and_FAQ.md`](SE_Methodology_and_FAQ.md) for full process guidance (PBS depth, physical vs. functional architecture, `PWR_AMP` vs. `ELEC`, `FRAME` decoupling, MOE -> MOP -> TPM cascade, 5-step requirements completeness pathway, and Google Docs/Sheets data management).
 
 ---
 
@@ -39,12 +39,12 @@
 | **Ch. 5 Product Realization (5.1–5.5)** | **Kept (Buy + Protoflight)** | Supplier tender verification + incoming COTS inspection + bottom-up bench-to-tunnel V&V (`08_`). |
 | **6.1 Technical Planning** | **Merged into SEMP** | Single living SEMP + lead-time/procurement schedule; no EVM/CAMs/JCL. |
 | **6.2 Requirements Mgmt** | **Kept (CSV + Python)** | `Requirements_and_Verification_Matrix.csv` + `tools/se_update.py` SHA-256 suspect-link & health checks. |
-| **6.3 Interface Mgmt** | **Kept (Combined IRD/ICD)** | $N^2$ matrix + Interface Register + 1-page ICD sheets (`05_`). |
+| **6.3 Interface Mgmt** | **Kept (Combined IRD/ICD)** | N² matrix + Interface Register + 1-page ICD sheets (`05_`). |
 | **6.4 Technical Risk Mgmt** | **Scaled** | Focus on Technical & Facility/Lab risks + separate runtime Safety/Fault table (`07_`). |
 | **6.5–6.6 Config & Data Mgmt** | **Scaled (Git + Baselines)** | Git/GitHub version control, 3 explicit baselines tied to Gates, simple Change Log (`09_`). |
 | **6.7 Technical Assessment** | **Scaled** | 4–6 Key TPMs (`TPM_Tracker_Template.csv`) + 4 tabletop Gate reviews. |
 | **6.8 Decision Analysis** | **Kept (Low-Friction)** | Lightweight `Engineering_Decision_Log.csv` + 1-page Trade Studies for major choices (`06_`). |
-| **Space-Specific Environments** | **Stripped** | Replaced with MSBS lab environments (EMI/EMC, stray B-fields, $I^2R$ thermal, vibration, optical, lifting/floor loads). |
+| **Space-Specific Environments** | **Stripped** | Replaced with MSBS lab environments (EMI/EMC, stray B-fields, I²R thermal, vibration, optical, lifting/floor loads). |
 
 ---
 
@@ -63,13 +63,13 @@ Baselines are **directly locked at Gates** so there is never ambiguity about wha
 
 ## 5. Requirements, Traceability & Hash Verification Rules
 - **Authoritative Subsystem Code Table:** Maintained in a single place: `03_PBS_and_Architecture/PBS_Register.csv` (paired `PBS_ID` + `Subsystem_Code` — never duplicated manually across documents).
-  - `PBS_ID` (`PBS-01`..`PBS-10`, expanding to `PBS-02.1` etc. in Phase 2) is used in diagrams, N² matrices, and the RVM `Allocated_PBS_ID` column.
-  - `Subsystem_Code` (`FRAME`, `COIL`, `PWR_AMP`, `COOL`, `SENS`, `CTL`, `WT`, `PC`, `SAF`, `ENAB`, plus optional `ELEC` — confirm at Gate 1) is used in requirement IDs for instant human readability.
+  - `PBS_ID` (`PBS-01`..`PBS-11`, expanding to `PBS-02.1` etc. in Phase 2) is used in diagrams, N² matrices, and the RVM `Allocated_PBS_ID` column.
+  - `Subsystem_Code` (`FRAME`, `COIL`, `PWR_AMP`, `COOL`, `SENS`, `CTL`, `WT`, `PC`, `SAF`, `ENAB`, `ELEC` — confirm final Tier 1 set at Gate 1) is used in requirement IDs for instant human readability.
 - **Requirement ID Naming Convention:**
   - `STK-###` Stakeholder Expectation / Need (in `ConOps`)
   - `MOE-###` Measure of Effectiveness (Validation target, in `ConOps`)
   - `SYS-###` System-Level Requirement (includes quantitative MOPs)
-  - `SUB-<CODE>-###` Subsystem Requirement (e.g., `SUB-COIL-001`, `SUB-PWR_AMP-001`, `SUB-COOL-001`, `SUB-SENS-001`, `SUB-CTL-001`, `SUB-WT-001`, `SUB-PC-001`, `SUB-FRAME-001`)
+  - `SUB-<CODE>-###` Subsystem Requirement (e.g., `SUB-COIL-001`, `SUB-PWR_AMP-001`, `SUB-ELEC-001`, `SUB-COOL-001`, `SUB-SENS-001`, `SUB-CTL-001`, `SUB-WT-001`, `SUB-PC-001`, `SUB-FRAME-001`)
   - `IF-###` Interface Requirement (linked to `Interface_Register.csv`)
   - `SAF-###` Safety / Fault Management Requirement (linked to `Safety_and_Fault_Management_Template.csv`)
   - `ENAB-###` Enabling Product Requirement (e.g., benchtop prototype, calibration rig)
@@ -79,13 +79,13 @@ Baselines are **directly locked at Gates** so there is never ambiguity about wha
 ---
 
 ## 6. Configuration & Data Management Rules
-- **Single Source of Truth (GitHub, outside OneDrive):** All editable `.md`, `.csv`, `.drawio`, and `.py` files are version-controlled exclusively in `ICL_MSBS_GitHub/Systems_Engineering/` (branch `se/design`, branched cleanly from `master`). Keeping `.git` outside OneDrive eliminates multi-PC sync conflicts, and no editable `.md`/`.csv` duplicates are kept in OneDrive.
-- **Automated Publishing of `.md` to Microsoft Word (`.docx`) in OneDrive (Major Data Management Policy):**
-  - *Mechanism:* Running the single command `python tools/se_update.py` automatically runs all SE health/traceability checks, updates `SE_Health_Report.md`, and converts every `.md` file in `Systems_Engineering/` into a cleanly formatted `.docx` copy inside OneDrive `21-0 Systems Engineering/Word_Copies/` via `tools/export_docx.py` (using a single shared CSS stylesheet for consistent headings, Imperial Navy styling, tables, and margins).
-  - *Strict One-Way Sync Rule (Avoiding Split-Brain Mistakes):* **Git Markdown (`.md`) is ALWAYS the master; OneDrive `Word_Copies/*.docx` is a read-only published view** (stale `.docx` files are automatically deleted by `se_update.py` whenever a source `.md` is removed or renamed). Reviewers may use Word Track Changes / Comments on `.docx` copies, but approved edits MUST be folded back into the Git `.md` source files before re-running `se_update.py` (never treat a `.docx` copy as the master file).
-  - *Single-Tool Policy:* Maintain **EITHER** Word `.docx` exports **OR** Google Docs + Google Sheets — never both simultaneously. (If the project switches to Google Docs/Sheets, `export_docx.py` and `Word_Copies/` will be removed completely and this section updated.)
+- **Single Source of Truth (GitHub, outside OneDrive):** All version-controlled `.md`, `.csv`, `.drawio`, `google_workspace_map.json`, and `tools/se_update.py` files live exclusively in `ICL_MSBS_GitHub/Systems_Engineering/` (branch `se/design`, branched cleanly from `master`). Keeping `.git` outside OneDrive eliminates multi-PC sync conflicts, and no editable `.md`/`.csv` duplicates are kept in OneDrive.
+- **Google Docs & Google Sheets Publishing Policy (Major Data Management Rule — Word Removed):**
+  - *Single-Tool Policy:* This project uses **Google Docs + Google Sheets ONLY** for human-readable review, commenting, and spreadsheet filtering (Microsoft Word `.docx` exports are NOT maintained, enforcing zero duplication).
+  - *Tabbed Structure (2 Files Total):* All Markdown documents publish as tabs inside **1 Master Google Doc** (`ICL MSBS — Systems Engineering Handbook`), and all 9 CSV registers publish as tabs inside **1 Master Google Sheet** (`ICL MSBS — Systems Engineering Registers`). Exact IDs and deep-link tab URLs are tracked in `google_workspace_map.json` and hyperlinked from BOTH `Systems_Engineering/README.md` (GitHub) and OneDrive `21-0 Systems Engineering/*.url` shortcuts.
+  - *Sync & Comment-Preservation Rule (Avoiding Split-Brain Mistakes):* Run `python tools/se_update.py` to audit Git registers & regenerate `SE_Health_Report.md`, then sync modified Markdown tabs and CSV sheets to Google Docs/Sheets via Antigravity's `gdocs`/`gsheets` plugins using `google_workspace_map.json`. `gdocs mutate sync --tab` uses 3-way merge to preserve supervisor comments; any approved edits or comments made in Google Docs/Sheets are pulled back into Git before baseline tagging so Git and Google Workspace never diverge.
 - **Large Static Binaries (OneDrive Only):** Static reference PDFs (`NASA_Expanded_SE_Handbook_Vol1.pdf`, `Vol2.pdf` in OneDrive `21-0 Systems Engineering/00_References/`) and heavy design binaries (COMSOL `.mph`, CAD, raw DAQ dumps in `21-1`..`21-8`) are never committed to Git and are referenced by filename/version.
-- **Changelog, Consistency & Reporting Hygiene:** After every substantive change session, verify consistency across `README.md`, `SEMP_Template.md`, `TODO_ROADMAP.md`, and `CHANGELOG.md`, run `python tools/se_update.py`, update `Engineering_Decision_Log.csv` if a design choice was made, and explicitly record all modified files.
+- **Changelog, Consistency & Reporting Hygiene:** After every substantive change session, verify consistency across `README.md`, `SEMP_Template.md`, `TODO_ROADMAP.md`, and `CHANGELOG.md`, run `python tools/se_update.py`, sync updated tabs to Google Docs/Sheets, update `Engineering_Decision_Log.csv` if a design choice was made, and explicitly report every modified file.
 - **Baseline Tagging:** Use Git tags (`BL1-Gate1`, `BL2-Coils-Order`, `BL2-Amps-Order`, `BL3-Commissioned`).
 - **Change Control:** Free iteration *before* Gate 2; once a subsystem passes Gate 2 (`BL2`), any spec/interface/hardware modification or redline must be logged in `09_Gate_Reviews/Engineering_Change_Log.csv`.
 
@@ -122,3 +122,5 @@ Baselines are **directly locked at Gates** so there is never ambiguity about wha
 - [ ] Benchtop prototype control/DAQ validation milestone: *[Date TBD]*
 - [ ] Wind-tunnel working section decision (1 m vs. scaled): *[Date TBD]*
 - [ ] Target Commissioning (Gate 4): *[Date TBD]*
+
+*Source: `ICL_MSBS_GitHub/Systems_Engineering/01_SEMP/SEMP_Template.md` (branch `se/design`).*

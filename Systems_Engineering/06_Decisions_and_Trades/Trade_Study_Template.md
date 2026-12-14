@@ -46,3 +46,5 @@
 - **Rationale Summary (Thesis-ready 3–4 sentences):**
 - **New Risks Introduced:** *(Log in `07_Risks_and_Safety/`)*
 - **New Derived Requirements Created:** *(List `SUB-###` / `IF-###` / `SAF-###` IDs to add to the RVM!)*
+
+*Source: `ICL_MSBS_GitHub/Systems_Engineering/06_Decisions_and_Trades/Trade_Study_Template.md` (branch `se/design`).*

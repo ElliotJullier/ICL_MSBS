@@ -1,11 +1,12 @@
-From \ To,PBS-01 Frame,PBS-02 Coils/Yokes,PBS-03 Power Amps,PBS-04 Cooling,PBS-05 State Est.,PBS-06 DAQ/Control,PBS-07 WT/Model,PBS-08 Operator PC,PBS-09 Safety,EXT Facility/Instr.
-PBS-01 Frame,PBS-01 Frame,Mech Mount / Loads,Rack/Mount?,Pipe/Manifold Mount,Sensor Rigid Mount,Chassis Mount,WT Support/Clearance,,E-Stop Mount,Floor Load (10-15t)
-PBS-02 Coils/Yokes,Reaction Loads,PBS-02 Coils/Yokes,Back-EMF / Inductance,Waste Heat / Return,Stray B-Field / Keep-Out,Temp Sensors?,Controlled B-Field,,Over-Temp Trip,Stray B-Field Zone
-PBS-03 Power Amps,,IF-001: 10x Coil Current,PBS-03 Power Amps,Amp Heat?,EMI / Switching Noise,Current/Fault Feedback,,,Fault Status,Mains (~100kW / kVA)
-PBS-04 Cooling,,Coolant Supply,Amp Cooling?,PBS-04 Cooling,Thermal Drift?,Flow/Temp Telemetry,,,Flow/Leak Interlock,Ambient Heat Reject
-PBS-05 State Est.,,Optical Clearance,EMI Susceptibility,,PBS-05 State Est.,Pose Data Stream,Optical Line-of-Sight,,Invalid-Frame Fault,Ambient Light
-PBS-06 DAQ/Control,,,10x Cmd Signals,,Sync Trigger / Power,PBS-06 DAQ/Control,,Telemetry / Logs,Watchdog Pulse,Ext. Sci. Instr. In
-PBS-07 WT/Model,Tunnel Loads,Magnetic Reaction,,,Model Silhouette / Reflections,,PBS-07 WT/Model,Optional Read-Only WT Status,,Tunnel Airflow
-PBS-08 Operator PC,,,,,,Setpoints / Config,Optional Read-Only WT Query,PBS-08 Operator PC,,Operator HMI
-PBS-09 Safety,,,Hardwired Amp Inhibit,,,,WT E-Stop / Catch?,,PBS-09 Safety,Lab E-Stop / Interlock
-EXT Facility/Instr.,Floor Support,,3-Phase Mains,Make-up / Ambient,Ambient Lab,Ext. Sci. Sensors,Tunnel Facility,Operator,Lab H&S,EXT Facility/Instr.
+From \ To,PBS-01 Frame,PBS-02 Coils/Yokes,PBS-03 Power Amps,PBS-04 Cooling,PBS-05 State Est.,PBS-06 DAQ/Control,PBS-07 WT/Model,PBS-08 Operator PC,PBS-09 Safety,PBS-11 Elec Dist.,EXT Facility/Instr.
+PBS-01 Frame,PBS-01 Frame,Mech Mount / Loads,Rack/Mount?,Pipe/Manifold Mount,Optical Mount (Decoupled?),Chassis Mount,WT Support/Clearance,,E-Stop Mount,Cable Tray / Earth Bond,Floor Load (10-15t)
+PBS-02 Coils/Yokes,Reaction Loads,PBS-02 Coils/Yokes,Back-EMF / Inductance,Waste Heat / Return,Stray B-Field / Keep-Out,Temp Sensors?,Controlled B-Field,,Over-Temp Trip,Protective Earth,Stray B-Field Zone
+PBS-03 Power Amps,,IF-001: 10x Coil Current,PBS-03 Power Amps,Amp Heat?,EMI / Switching Noise,Current/Fault Feedback,,,Fault Status,Reactive / Return / Earth,
+PBS-04 Cooling,,Coolant Supply,Amp Cooling?,PBS-04 Cooling,Thermal Drift?,Flow/Temp Telemetry,,,Flow/Leak Interlock,Pump Power Return,Ambient Heat Reject
+PBS-05 State Est.,,Optical Clearance,EMI Susceptibility,,PBS-05 State Est.,Pose Data Stream,Optical Line-of-Sight,,Invalid-Frame Fault,Clean LV Power Return,Ambient Light
+PBS-06 DAQ/Control,,,10x Cmd Signals,,Sync Trigger / Power,PBS-06 DAQ/Control,,Telemetry / Logs,Watchdog Pulse,Clean Instrument Earth,Ext. Sci. Instr. In
+PBS-07 WT/Model,Tunnel Loads,Magnetic Reaction,,,Model Silhouette / Reflections,,PBS-07 WT/Model,Optional Read-Only WT Status,,Anti-Static / Earth?,Tunnel Airflow
+PBS-08 Operator PC,,,,,,Setpoints / Config,Optional Read-Only WT Query,PBS-08 Operator PC,,Aux Power Return,Operator HMI
+PBS-09 Safety,,,Hardwired Amp Inhibit,,,,WT E-Stop / Catch?,,PBS-09 Safety,Contactor Trip / Dump,Lab E-Stop / Interlock
+PBS-11 Elec Dist.,Chassis Earth Bond,Earth / Shielding,Protected 3-Ph / Cap Bank,Aux Power (Pumps),Clean LV Power / Shield,Clean UPS / Power,,Aux Power,Mains Loss / Trip Status,PBS-11 Elec Dist.,3-Phase Mains / Earth (~100kW / kVA)
+EXT Facility/Instr.,Floor Support,,,Make-up / Ambient,Ambient Lab,Ext. Sci. Sensors,Tunnel Facility,Operator,Lab H&S,3-Phase Lab Supply,EXT Facility/Instr.

@@ -4,7 +4,7 @@
 
 ---
 
-## Gate 1 — Concept & Requirements Lock (`SRR / SDR` $\rightarrow$ Locks **BL1: Functional Baseline**)
+## Gate 1 — Concept & Requirements Lock (`SRR / SDR` → Locks **BL1: Functional Baseline**)
 - [ ] `SEMP_Template.md` tailored and agreed.
 - [ ] `ConOps_Template.md` complete: stakeholders, MOEs, parametric tunnel bounds (1 m vs. scaled), and all emergency/fault modes (`FLT-01`..`FLT-10`) agreed.
 - [ ] Tier 0 & Tier 1 `PBS_Register.csv` and `MSBS_PBS_Template.drawio` locked.
@@ -14,7 +14,7 @@
 
 ---
 
-## Gate 2 — Design Freeze / Order Release (`PDR + CDR` $\rightarrow$ Locks **BL2: Build-to / Buy-to Baseline**)
+## Gate 2 — Design Freeze / Order Release (`PDR + CDR` → Locks **BL2: Build-to / Buy-to Baseline**)
 *(Can be executed **per subsystem** prior to issuing a tender or placing a purchase order!)*
 - [ ] Subsystem PBS expanded to Buy-level leaf items (`Tender` vs. `Approved Supplier / COTS`).
 - [ ] All allocated & derived `SUB-###`, `IF-###`, and `SAF-###` requirements for this subsystem have **zero open TBDs/TBRs**.
@@ -27,7 +27,7 @@
 
 ---
 
-## Gate 3 — Integration & Test Readiness (`SIR / TRR` $\rightarrow$ Authorizes Energized Integration / Tunnel Testing)
+## Gate 3 — Integration & Test Readiness (`SIR / TRR` → Authorizes Energized Integration / Tunnel Testing)
 - [ ] Delivered hardware inspected against purchase/tender specs; supplier factory verification certificates audited and archived.
 - [ ] Pre-mating interface checks passed (pinouts, grounding, cooling leak/pressure test, CAD/mechanical fit).
 - [ ] Hardware safety interlocks, E-stop, watchdog, and inductive energy dump verified (`PROC-201`) **prior to full-power tests**.
@@ -36,9 +36,11 @@
 
 ---
 
-## Gate 4 — Commissioning & Operational Readiness (`SAR / ORR` $\rightarrow$ Locks **BL3: As-Built / Operational Baseline**)
+## Gate 4 — Commissioning & Operational Readiness (`SAR / ORR` → Locks **BL3: As-Built / Operational Baseline**)
 - [ ] 100% of RVM requirements marked `PASS` (or formally `WAIVED` with supervisor concurrence) with `Evidence_Link` populated.
 - [ ] Wind-on benchmark validation (`PROC-301`) meets `MOE-###` targets.
 - [ ] All test discrepancies closed; all hardware/wiring/code redlines folded into final As-Built configuration (`Commissioning_and_SOP_Template.md`).
 - [ ] Operating & Emergency Shutdown SOPs finalized and reviewed with lab staff.
 - [ ] **Action:** Tag Git commit `BL3-Commissioned`.
+
+*Source: `ICL_MSBS_GitHub/Systems_Engineering/09_Gate_Reviews/Gate_Review_Checklist_Template.md` (branch `se/design`).*
