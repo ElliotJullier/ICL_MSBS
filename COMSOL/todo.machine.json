@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0.0",
+  "updated_utc": "2026-12-14T15:35:00Z",
+  "branch": "comsol/dev",
+  "control_system_target": {
+    "sampling_frequency_hz": 1000.0,
+    "nyquist_frequency_hz": 500.0,
+    "outer_body_loop_bandwidth_hz": [0.0, 50.0],
+    "inner_current_field_loop_bandwidth_hz": [100.0, 250.0],
+    "perturbation_sweep_hz": [0.1, 0.2, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0, 50.0, 100.0, 200.0, 500.0, 1000.0, 2000.0]
+  },
+  "tasks": [
+    {
+      "id": "T-001",
+      "phase": 0,
+      "title": "Create comsol/dev branch, unify runner, and clean workspace duplicates/locks",
+      "status": "done",
+      "depends_on": [],
+      "artifacts": [
+        "COMSOL/scripts/Invoke-ComsolJob.ps1",
+        "COMSOL/README.md",
+        "COMSOL/CHANGELOG.md",
+        "COMSOL/docs/PAPER_TRAIL_AND_LESSONS_LEARNT.md"
+      ],
+      "acceptance_gate": "git status clean on comsol/dev with zero altered historical commits and zero stale .lock/.recovery files."
+    },
+    {
+      "id": "T-002",
+      "phase": 0,
+      "title": "Relocate 16.12 GB legacy OneDrive ChatGPT/Models binaries to local bulk archive",
+      "status": "pending",
+      "depends_on": ["T-001"],
+      "artifacts": ["COMSOL/scripts/Move-OneDriveModelsToBulkArchive.ps1"],
+      "acceptance_gate": "User approves -WhatIf dry run; ARCHIVE_LOCATION.txt written and OneDrive sync footprint reduced by ~16.1 GB."
+    },
+    {
+      "id": "T-003",
+      "phase": 0,
+      "title": "Pinpoint exact textbook and paper chapters, sections, and paragraphs for theoretical citations",
+      "status": "pending",
+      "depends_on": ["T-001"],
+      "citations_to_pinpoint": [
+        "Bastos & Sadowski (2003) Electromagnetic Modeling by Finite Element Methods: 3D Newton-Raphson dH/dB Jacobian tensor, cubic spline B-H smoothing, A-field gauging",
+        "Bertotti (1998) Hysteresis in Magnetism Ch. 12: loss separation (hysteresis, classical sigma*d^2/12 eddy, excess loss)",
+        "Stoll (1974) The Analysis of Eddy Currents & Lammeraner & Stafl (1966): 1D lamination complex permeability tanh(gamma*d/2)/(gamma*d/2)",
+        "Biro & Preis (1989) IEEE Trans. Magn. 25(4) & Hiptmair & Xu (2007) SIAM J. Numer. Anal. 45(6): gauged saddle-point vs ungauged AMS preconditioning",
+        "Dular, Gyselinck, Geuzaine, Sadowski & Bastos (2003) IEEE Trans. Magn. 39(3): 3D laminated stack homogenization",
+        "COMSOL 6.4 AC/DC Module User's Guide (local HTML docs): Frequency-Domain Perturbation, HarmonicPerturbation, lindev"
+      ],
+      "acceptance_gate": "Every bibliography entry annotated with verified chapter, section, equation, and page/paragraph identifiers."
+    },
+    {
+      "id": "T-101",
+      "phase": 1,
+      "title": "Verify piecewisecubic B-H convergence on 7 mm RoundYokeDiagnostic MuMETAL mesh",
+      "status": "pending",
+      "depends_on": ["T-001"],
+      "script": "COMSOL/src/models/RoundYokeDiagnostic.java",
+      "acceptance_gate": "pardiso_mumetal_h7 converges under termonres=both within 100 Newton rows without C0 knot-chatter damping stall."
+    },
+    {
+      "id": "T-102",
+      "phase": 1,
+      "title": "Execute PARDISO+Gauge vs FGMRES+AMS Ungauged solver decision benchmark",
+      "status": "pending",
+      "depends_on": ["T-101"],
+      "script": "COMSOL/src/models/RoundYokeDiagnostic.java",
+      "acceptance_gate": "Working-line Bz relative L2 difference < 0.1%; RAM and wall-clock crossover DOF threshold documented in solver_profiles.json."
+    },
+    {
+      "id": "T-201",
+      "phase": 2,
+      "title": "Verify 3D Numeric multiturn coil DC resistance and inductance against Grover analytical formulas",
+      "status": "pending",
+      "depends_on": ["T-101"],
+      "script": "COMSOL/src/benchmarks/SquareCoilWindingBenchmark.java",
+      "acceptance_gate": "|R_COMSOL - R_analytical| / R_analytical < 0.5% and |L_COMSOL - L_Grover| / L_Grover < 0.5%."
+    },
+    {
+      "id": "T-202",
+      "phase": 2,
+      "title": "Implement and validate Compumag TEAM Problem 15 (AC coil impedance delta-R and delta-L)",
+      "status": "pending",
+      "depends_on": ["T-201"],
+      "script": "COMSOL/src/benchmarks/Team15ImpedanceBenchmark.java",
+      "acceptance_gate": "Simulated coil delta-R and delta-X = omega*delta-L reproduce published TEAM 15 experimental scan curves within benchmark tolerance."
+    },
+    {
+      "id": "T-203",
+      "phase": 2,
+      "title": "Implement and validate Compumag TEAM Problem 21 (P21b laminated silicon-steel stack eddy losses)",
+      "status": "pending",
+      "depends_on": ["T-202"],
+      "script": "COMSOL/src/benchmarks/Team21LaminationBenchmark.java",
+      "acceptance_gate": "Solid vs homogenized laminated silicon-steel stray flux and eddy-current loss match published TEAM 21 measurements."
+    },
+    {
+      "id": "T-301",
+      "phase": 3,
+      "title": "Refactor 10-coil NAL_Lift.java with Named Selections, R30 fillets, test-section air box, and Soft Iron/SiFe yokes",
+      "status": "pending",
+      "depends_on": ["T-102"],
+      "script": "COMSOL/src/models/NAL_Lift.java",
+      "acceptance_gate": "Zero hardcoded integer entity IDs; clean 1/4-symmetry and full-3D builds pass geometric volume/adjacency assertions."
+    },
+    {
+      "id": "T-302",
+      "phase": 3,
+      "title": "Benchmark 10-coil NAL static field, gradient, and 15-90 A linearity against Sawada ICAS 2004",
+      "status": "pending",
+      "depends_on": ["T-301"],
+      "acceptance_gate": "Order-of-magnitude match to dBz/dx ~ 1.4 mT/(A*m) (113 mT/m at 80.8 A), Bz(0) ~ 0.42 mT/A (33.6 mT at 80.1 A), and <2% nonlinearity across 15-90 A."
+    },
+    {
+      "id": "T-303",
+      "phase": 3,
+      "title": "Compare NAL frequency-perturbation phase lag against Sawada ICAS 2004 Eq. (12) transfer function",
+      "status": "pending",
+      "depends_on": ["T-203", "T-302"],
+      "acceptance_gate": "Frequency-Domain Perturbation (0.1-2000 Hz) reproduces eddy-current diffusion lag mechanism observed at 0.49 Hz / 11.7 Hz in solid vs laminated yoke."
+    },
+    {
+      "id": "T-401",
+      "phase": 4,
+      "title": "Run Yoke Material & Lamination Trade Matrix (Air vs Solid Iron vs NGO SiFe 0.35/0.50mm vs MuMETAL 0.35mm)",
+      "status": "pending",
+      "depends_on": ["T-203", "T-302"],
+      "acceptance_gate": "Converged DC + 14-frequency perturbation metrics (field/gradient gain, B_sat margin, L_diff(w), R_eff(w), P_eddy(w), phase lag at 50/200/500 Hz) exported to CSV."
+    },
+    {
+      "id": "T-402",
+      "phase": 4,
+      "title": "Publish Yoke Material Selection Report for ICL 1 kHz MSBS procurement",
+      "status": "pending",
+      "depends_on": ["T-401"],
+      "acceptance_gate": "Clear material & lamination thickness recommendation backed by amplifier V-I headroom and phase-margin metrics."
+    },
+    {
+      "id": "T-501",
+      "phase": 5,
+      "title": "Unify ZYX Euler rotation and CoM torque frame contract across MATLAB tools",
+      "status": "pending",
+      "depends_on": ["T-001"],
+      "acceptance_gate": "Compound rotation round-trip, tensor transformation G_T = R*G_L*R^T, and lever-arm torque unit tests pass 100% across msbs_requirement_tool and MagCalc."
+    },
+    {
+      "id": "T-502",
+      "phase": 5,
+      "title": "Generate ICL MSBS COMSOL assembly response package and solve bounded current allocation",
+      "status": "pending",
+      "depends_on": ["T-402", "T-501"],
+      "acceptance_gate": "Per-channel B/G basis, R_k, L_jk(w), and mixed-current saturation holdouts exported; minimum-I^2R and voltage-bounded currents solved across Rev 6 sizing cases."
+    }
+  ]
+}
