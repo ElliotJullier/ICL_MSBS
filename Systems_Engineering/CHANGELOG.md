@@ -4,6 +4,13 @@ All notable changes to the MSBS Systems Engineering baseline, templates, require
 
 ---
 
+## [v0.4.1 — Standing SE-Only Commit & Push Policy] - 2026-12-15
+### Changed
+- Verified `se/design` (`master..HEAD`) contains strictly `.gitignore`, `README.md`, and `Systems_Engineering/*` with zero COMSOL or MATLAB files mixed in (`MatLab/msbs_requirement_tool/research/` left untouched/unstaged).
+- Codified the standing **SE-Only Git Commit & Push Rule** in `README.md` §3 and `01_SEMP/SEMP_Template.md` §6 so every change session automatically stages only SE-specific files, commits on `se/design`, and pushes to `origin/se/design` without touching parallel COMSOL/MATLAB work.
+
+---
+
 ## [v0.4.0 — Google Docs & Sheets Single-Tool Switch, `PBS-11` (`ELEC`), & Pre-Allocation Checklist] - 2026-12-14
 ### Added
 - Created **1 Master Tabbed Google Doc** (`ICL MSBS — Systems Engineering Handbook`, 14 tabs) and **1 Master Tabbed Google Sheet** (`ICL MSBS — Systems Engineering Registers`, 9 formatted tabs), mapped in `google_workspace_map.json` and hyperlinked from both GitHub (`Systems_Engineering/README.md`) and OneDrive (`MSBS_SE_Handbook_GoogleDoc.url`, `MSBS_SE_Registers_GoogleSheet.url`).

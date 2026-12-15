@@ -67,8 +67,9 @@ This project uses **GitHub (`.md`/`.csv`) + Google Docs & Google Sheets ONLY** (
 
 Every time changes are made to this Systems Engineering workspace:
 1. **Consistency Check:** Verify that `README.md`, `01_SEMP/SEMP_Template.md`, `TODO_ROADMAP.md`, and `CHANGELOG.md` remain mutually consistent with the rest of the project.
-2. **Audit & Sync:** Run `python tools/se_update.py` locally to refresh `SE_Health_Report.md`, then sync modified Markdown tabs / CSV sheets to Google Docs & Google Sheets via Antigravity (`gdocs` / `gsheets`) using `google_workspace_map.json`.
-3. **Explicit File Change Report:** In every chat reply after making edits, explicitly list **every document created, modified, or deleted** (at minimum updating `TODO_ROADMAP.md` and `CHANGELOG.md` whenever scope/status changes).
+2. **Audit & Google Sync:** Run `python tools/se_update.py` locally to refresh `SE_Health_Report.md`, then sync modified Markdown tabs / CSV sheets to Google Docs & Google Sheets via Antigravity (`gdocs` / `gsheets`) using `google_workspace_map.json`.
+3. **SE-Only Git Commit & Push (Standing Permission):** Always inspect `git status` first, stage **strictly SE-specific files** (explicit paths under `Systems_Engineering/` — NEVER `git add .` at repo root and NEVER stage `COMSOL/`, `MatLab/`, or other parallel-branch work), commit on branch `se/design`, and **`git push origin se/design`**. Leave any unrelated COMSOL/MATLAB changes completely untouched and unstaged.
+4. **Explicit File Change Report:** In every chat reply after making edits, explicitly list **every document created, modified, or deleted** (at minimum updating `TODO_ROADMAP.md` and `CHANGELOG.md` whenever scope/status changes), plus the commit hash pushed to `origin/se/design`.
 
 ---
 
