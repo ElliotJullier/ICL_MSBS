@@ -10,6 +10,13 @@ MatLab/MagCalc_And_FieldPlot/Datasets/HalfMorgan_Core.txt
 MatLab/MagCalc_And_FieldPlot/tests/preview/
 *.asv
 
+# Local MATLAB aerodynamic requirement study outputs (generated on codex/msbs-aerodynamic-requirements)
+MatLab/msbs_requirement_tool/research/local_sources/
+MatLab/msbs_requirement_tool/research/qa/
+MatLab/msbs_requirement_tool/research/matlab_preferences/
+MatLab/msbs_requirement_tool/research/outputs/
+MatLab/msbs_requirement_tool/research/*.log
+
 # COMSOL binary outputs, locks, crash markers, and compiled Java artifacts
 COMSOL/scratch/
 COMSOL/build/
@@ -27,3 +34,11 @@ COMSOL/config/paths.local.json
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Systems Engineering office temp files and OS metadata
+~$*.docx
+~$*.xlsx
+~$*.pptx
+*.tmp
+.DS_Store
+Thumbs.db
